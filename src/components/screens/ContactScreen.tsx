@@ -14,6 +14,7 @@ import { brandEntity } from '../../seo';
 import { DrawnUnderline, Reveal, RevealGroup, RevealItem, groupVariants, itemVariants, useSequence } from '../../motion/primitives';
 import { EASE } from '../../motion/tokens';
 import { QuickEnquiryForm } from '../QuickEnquiryForm';
+import { CONTACT_FAQS, CONTACT_LINKS, CONTACT_SECTIONS } from '../../content/hubPages';
 
 interface ContactScreenProps {
   onBack: () => void;
@@ -29,8 +30,58 @@ export const ContactScreen = (props: ContactScreenProps) => (
   <>
     <div className="lg:hidden"><MobileContact {...props} /></div>
     <div className="hidden lg:block"><DesktopContact {...props} /></div>
+    <ContactDetails />
   </>
 );
+
+/** Shared by both layouts: who you reach, where we work, what the first call covers, FAQs. */
+function ContactDetails() {
+  return (
+    <section aria-labelledby="contact-details-heading" className="mx-auto w-full max-w-xl px-4 pb-10 text-[#131921] lg:max-w-[1320px] lg:px-10 lg:pb-20 xl:px-14">
+      <h2 id="contact-details-heading" className="sr-only">Working with BuiltbyGSV</h2>
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+        {CONTACT_SECTIONS.map((section) => (
+          <div key={section.heading} className="rounded-2xl border border-slate-200/80 bg-white p-5 lg:rounded-3xl lg:p-7">
+            <h3 className="text-base font-extrabold tracking-tight lg:text-lg">{section.heading}</h3>
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)} className="mt-2 text-xs leading-6 text-slate-600 lg:text-sm lg:leading-7">{paragraph}</p>
+            ))}
+            {section.bullets && (
+              <ul className="mt-3 space-y-1.5">
+                {section.bullets.map((bullet) => (
+                  <li key={bullet} className="flex gap-2 text-xs leading-6 text-slate-600 lg:text-sm">
+                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#0F8B75]" strokeWidth={3} aria-hidden="true" />
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 rounded-2xl border border-slate-200/80 bg-[#F2EFE4] p-5 lg:mt-8 lg:rounded-3xl lg:p-8">
+        <h3 className="text-base font-extrabold tracking-tight lg:text-2xl">Common questions before getting in touch</h3>
+        <dl className="mt-4 divide-y divide-slate-300/60">
+          {CONTACT_FAQS.map((faq) => (
+            <div key={faq.question} className="py-3 lg:grid lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-8 lg:py-4">
+              <dt className="text-xs font-extrabold lg:text-sm">{faq.question}</dt>
+              <dd className="mt-1 text-xs leading-6 text-slate-600 lg:mt-0 lg:text-sm lg:leading-7">{faq.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <nav aria-label="Related pages" className="mt-6 flex flex-wrap gap-2">
+        {CONTACT_LINKS.map((link) => (
+          <a key={link.href} href={link.href} className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-extrabold text-slate-600 transition hover:border-[#0F8B75] hover:text-[#0F8B75]">
+            {link.label} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        ))}
+      </nav>
+    </section>
+  );
+}
 
 /** Mobile contact: an app-style screen built around one-tap ways to reach the studio. */
 function MobileContact({ onBack, onStartProject }: ContactScreenProps) {

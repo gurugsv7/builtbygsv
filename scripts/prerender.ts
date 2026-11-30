@@ -23,6 +23,7 @@ import {
   createStudentPageSchema, LAST_CHECKED, PACK_EXTRAS, STUDENT_FAQS, STUDENT_PAGE, STUDENT_SOURCES, STUDENT_TOOLS,
 } from '../src/content/studentTools.ts';
 import { CONNECT_PAGE, DEVDAY_PAGE, HOME_APPS, TOUR_PAGE } from '../src/content/devday.ts';
+import { CONTACT_FAQS, CONTACT_LINKS, CONTACT_SECTIONS, groupPostsByTopic, INSIGHTS_INTRO } from '../src/content/hubPages.ts';
 
 const distDir = resolve('dist');
 const template = await readFile(resolve(distDir, 'index.html'), 'utf8');
@@ -213,12 +214,18 @@ const staticPageContent: Record<string, Omit<RenderPage, 'path' | 'title' | 'des
       {
         heading: 'What to include',
         paragraphs: ['Describe the problem, who experiences it, what you use today and any fixed launch date. Screenshots or examples help when an existing workflow is involved.'],
-        bullets: ['Email: admin@builtbygsv.in', 'Phone and WhatsApp: +91-74488-65095', 'Location: Puducherry, India'],
+        bullets: ['Email: admin@builtbygsv.in', 'Phone and WhatsApp: +91-74488-65095', 'Location: Karaikal, Puducherry, India'],
       },
       {
         heading: 'What happens next',
         paragraphs: ['We will review the context and ask for the missing details needed to define scope. The guided project brief lets you download or copy your answers and send them by email. Saving a draft in this browser is optional.'],
       },
+      ...CONTACT_SECTIONS,
+      {
+        heading: 'Common questions before getting in touch',
+        paragraphs: CONTACT_FAQS.map((faq) => `${faq.question} ${faq.answer}`),
+      },
+      { heading: 'Related pages', links: CONTACT_LINKS },
     ],
   },
 };
@@ -537,18 +544,16 @@ const blogIndex: RenderPage = {
   title: BLOG_INDEX_METADATA.title,
   description: BLOG_INDEX_METADATA.description,
   eyebrow: 'BuiltbyGSV field notes',
-  heading: 'Practical notes for a stronger business website.',
-  intro: 'These guides answer the questions business owners and founders ask before they hire a developer, publish a new site, invest in search visibility or adopt a new tool.',
+  heading: INSIGHTS_INTRO.heading,
+  intro: INSIGHTS_INTRO.lead,
   sections: [
-    {
-      heading: 'Guides and field notes',
-      paragraphs: blogPosts.map((post) => `${post.title}: ${post.excerpt} The main takeaway is ${post.takeaway}`),
-      bullets: blogPosts.map((post) => `${post.title}: ${SITE_URL}${post.path}`),
-    },
-    {
-      heading: 'Written for decisions, not traffic alone',
-      paragraphs: ['Each article gives a business owner a concrete way to assess scope, ownership, local information and launch readiness. The advice comes from the same checks used in BuiltbyGSV website work.'],
-    },
+    { heading: 'How these guides are written', paragraphs: INSIGHTS_INTRO.paragraphs },
+    ...groupPostsByTopic(blogPosts).map((group) => ({
+      heading: group.heading,
+      // Mirrors the rendered cards: topic summary, then each guide's title and excerpt.
+      paragraphs: [group.summary, ...group.posts.map((post) => `${post.title} (${post.readTime}): ${post.excerpt}`)],
+      links: group.posts.map((post) => ({ label: post.title, href: post.path })),
+    })),
   ],
 };
 

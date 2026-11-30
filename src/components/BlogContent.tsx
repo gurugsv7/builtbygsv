@@ -3,6 +3,9 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, Clock, Mail, MapP
 import { BrandLogo } from './BrandLogo';
 import { blogPosts, relatedBlogPosts } from '../blog';
 import { ReelPressGuide } from './ReelPressGuide';
+import { groupPostsByTopic, INSIGHTS_INTRO } from '../content/hubPages';
+
+const topicGroups = groupPostsByTopic(blogPosts);
 
 const JournalHeader = () => (
   <header className="border-b border-slate-200/80 bg-[#F8F9FA] px-5 py-5 sm:px-8 lg:px-12">
@@ -33,14 +36,28 @@ export const BlogIndexPage: React.FC = () => (
             Useful notes for building a better{' '}
             <span className="brush-teal-highlight text-[#0F8B75]">local business.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base font-medium leading-8 text-slate-600">
-            Practical guides from BuiltbyGSV about websites, software, AI and local visibility,
-            plus the problems behind the tools we build and open-source.
-          </p>
+          <p className="mt-6 max-w-2xl text-base font-medium leading-8 text-slate-600">{INSIGHTS_INTRO.lead}</p>
+          {INSIGHTS_INTRO.paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 32)} className="mt-4 max-w-2xl text-sm font-medium leading-7 text-slate-600">{paragraph}</p>
+          ))}
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {blogPosts.map((post, index) => (
+        <nav aria-label="Guide topics" className="mt-10 flex flex-wrap gap-2">
+          {topicGroups.map((group) => (
+            <a key={group.id} href={`#${group.id}`} className="rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-extrabold text-slate-600 transition hover:border-[#0F8B75] hover:text-[#0F8B75]">
+              {group.heading} <span className="font-mono text-slate-400">{group.posts.length}</span>
+            </a>
+          ))}
+        </nav>
+
+        {topicGroups.map((group) => (
+        <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="mt-16 scroll-mt-6">
+          <div className="max-w-3xl">
+            <h2 id={`${group.id}-heading`} className="text-2xl font-extrabold tracking-tight sm:text-3xl">{group.heading}</h2>
+            <p className="mt-3 text-sm font-medium leading-7 text-slate-600">{group.summary}</p>
+          </div>
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+          {group.posts.map((post) => (
             <article
               key={post.slug}
               className="group flex min-h-[25rem] flex-col justify-between rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5"
@@ -48,13 +65,13 @@ export const BlogIndexPage: React.FC = () => (
               <div>
                 <div className="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-[0.14em]">
                   <span className="text-[#0F8B75]">{post.category}</span>
-                  <span className="font-mono text-slate-400">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="font-mono text-slate-400">{String(blogPosts.indexOf(post) + 1).padStart(2, '0')}</span>
                 </div>
-                <h2 className="mt-12 text-2xl font-extrabold leading-tight tracking-tight">
+                <h3 className="mt-12 text-2xl font-extrabold leading-tight tracking-tight">
                   <a href={post.path} className="transition group-hover:text-[#0F8B75]">
                     {post.title}
                   </a>
-                </h2>
+                </h3>
                 <p className="mt-5 text-sm font-medium leading-7 text-slate-600">{post.excerpt}</p>
               </div>
               <div className="mt-8 flex items-center justify-between border-t border-slate-100 pt-5">
@@ -72,6 +89,8 @@ export const BlogIndexPage: React.FC = () => (
             </article>
           ))}
         </div>
+        </section>
+        ))}
       </div>
     </section>
   </main>
