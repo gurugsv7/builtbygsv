@@ -265,7 +265,7 @@ export const serviceAreaPages: ServiceAreaPage[] = [
     path: '/clinic-website-development-karaikal',
     serviceName: 'Clinic & hospital websites',
     serviceType: ['Healthcare Website Development', 'Appointment Booking Software'],
-    title: 'Clinic & Hospital Website Development in Karaikal | BuiltbyGSV',
+    title: 'Clinic & Hospital Websites in Karaikal | BuiltbyGSV',
     description:
       'Websites and appointment systems for Karaikal clinics, hospitals and diagnostic centres: online booking, patient records, reminders and local search visibility.',
     eyebrow: 'Healthcare, built locally',

@@ -9,6 +9,7 @@ import { ProcessRail } from './visuals/ProcessRail';
 import { Reveal, RevealGroup, RevealItem, Tilt, useSequence } from '../motion/primitives';
 import { ConceptCover, CONCEPT_SCREENS } from './visuals/ConceptScreens';
 import { EASE } from '../motion/tokens';
+import { openInApp } from '../lib/openInApp';
 
 interface Props {
   onNavigate: (screen: ScreenType) => void;
@@ -103,7 +104,7 @@ export function StudioHomeSections({ onNavigate, onOpenProjectDetail, onOpenStar
         <button onClick={() => onNavigate('projects')} className="group inline-flex items-center gap-1 text-xs font-bold text-[#0F8B75]"><span className="u-link">Explore Our Work</span> <ArrowUpRight className="nudge-ur h-3.5 w-3.5" /></button>
       </Reveal>
       <Reveal>
-        <button onClick={() => onOpenProjectDetail(featured)} id="btn-explore-case-study" className="group grid w-full gap-8 overflow-hidden rounded-[2rem] bg-[#09121F] p-7 text-left text-white lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:p-10">
+        <a href={`/projects/${featured.id}`} onClick={event => openInApp(event, () => onOpenProjectDetail(featured))} id="btn-explore-case-study" className="group grid w-full gap-8 overflow-hidden rounded-[2rem] bg-[#09121F] p-7 text-left text-white lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:p-10">
           <div>
             <Eyebrow dark>Product development · Career platform</Eyebrow>
             <h3 className="mt-4 text-4xl font-extrabold tracking-tight">{featured.title}</h3>
@@ -117,13 +118,13 @@ export function StudioHomeSections({ onNavigate, onOpenProjectDetail, onOpenStar
               <img src={projectMedia[featured.id]?.hero} alt={`${featured.title}: career platform on desktop and mobile`} loading="lazy" className="max-h-96 w-full object-contain" />
             </div>
           </div>
-        </button>
+        </a>
       </Reveal>
       <RevealGroup className="mt-5 grid gap-5 sm:grid-cols-2">
         {others.map(project => (
           <RevealItem key={project.id}>
             <Tilt className="h-full" max={4}>
-            <button onClick={() => onOpenProjectDetail(project)} className="lift group flex h-full w-full flex-col items-stretch overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white text-left hover:border-[#0F8B75]/60">
+            <a href={`/projects/${project.id}`} onClick={event => openInApp(event, () => onOpenProjectDetail(project))} className="lift group flex h-full w-full flex-col items-stretch overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white text-left hover:border-[#0F8B75]/60">
               {(projectMedia[project.id]?.hero || CONCEPT_SCREENS[project.id]) && (
                 <span className="relative flex aspect-[16/9] items-center justify-center overflow-hidden px-8 pt-6" style={{ backgroundColor: projectTheme(project.id).bg }}>
                   <span aria-hidden="true" className="absolute inset-0 opacity-20 [background-size:16px_16px]" style={{ backgroundImage: `radial-gradient(${projectTheme(project.id).accent} 1px, transparent 1px)` }} />
@@ -144,7 +145,7 @@ export function StudioHomeSections({ onNavigate, onOpenProjectDetail, onOpenStar
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E2F1ED] text-[#0F8B75] transition-colors group-hover:bg-[#0F8B75] group-hover:text-white"><ArrowUpRight className="nudge-ur h-4 w-4" /></span>
                 </div>
               </div>
-            </button>
+            </a>
             </Tilt>
           </RevealItem>
         ))}

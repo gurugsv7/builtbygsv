@@ -2,15 +2,17 @@ import { ArrowUpRight, Mail } from 'lucide-react';
 import { BrandMark, type BrandName } from './BrandIcons';
 import { brandEntity } from '../seo';
 import { BUSINESS_REGISTRATION as registration } from '../data/credibility';
+import { FOOTER_GUIDES } from '../content/hubPages';
 
 const groups = [
   { title: 'Build with us', links: [['/services', 'Services'], ['/projects', 'Selected work'], ['/process', 'Our process'], ['/pricing', 'Pricing & scope'], ['/start-project', 'Start a Project']] },
   { title: 'BuiltbyGSV', links: [['/about', 'About us'], ['/trust', 'Registration & website audits'], ['/careers', 'Careers · We’re hiring'], ['/insights', 'Insights'], ['/contact', 'Contact']] },
-  { title: 'Helpful information', links: [['/faq', 'FAQs'], ['/website-information', 'Website & enquiries'], ['/web-software-developer-karaikal', 'Karaikal'], ['/web-software-developer-bengaluru', 'Bengaluru']] },
+  { title: 'Helpful information', links: [['/faq', 'FAQs'], ['/website-information', 'Website & enquiries'], ['/web-software-developer-karaikal', 'Karaikal'], ['/web-software-developer-bengaluru', 'Bengaluru'], ['/web-software-developer-thanjavur', 'Thanjavur']] },
+  { title: 'Guides', links: [...FOOTER_GUIDES.map(guide => [guide.href, guide.label]), ['/insights', 'All guides →']] },
 ];
 
 export function BusinessFooter() {
-  const links = <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
+  const links = <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
     {groups.map(group => <div key={group.title}><p className="mb-3 text-[10px] font-extrabold uppercase tracking-widest text-[#0F8B75]">{group.title}</p><ul className="space-y-3">{group.links.map(([href, label]) => <li key={href}><a href={href} className="text-xs font-semibold text-slate-600 transition-colors hover:text-[#0F8B75]">{label}</a></li>)}</ul></div>)}
   </div>;
   return <footer className="border-t border-slate-200 bg-[#F1F4F2] px-4 py-6 lg:px-10 lg:py-10">

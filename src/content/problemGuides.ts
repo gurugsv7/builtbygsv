@@ -10,7 +10,7 @@ export const problemGuides: BlogPost[] = [
     slug: 'use-any-controller-with-ps-remote-play-pc',
     path: '/insights/use-any-controller-with-ps-remote-play-pc',
     title: 'Using an Xbox or generic controller with PS Remote Play on Windows',
-    seoTitle: 'Xbox or Generic Controller with PS Remote Play on PC | BuiltbyGSV',
+    seoTitle: 'Use Any Controller with PS Remote Play on PC | BuiltbyGSV',
     description:
       'Why PS Remote Play on Windows ignores most non-Sony controllers, what DS4Windows does and does not solve, and how EvoBridge emulates a DualShock 4 locally.',
     excerpt:
@@ -93,7 +93,7 @@ export const problemGuides: BlogPost[] = [
     slug: 'send-text-and-files-android-to-windows-without-cloud',
     path: '/insights/send-text-and-files-android-to-windows-without-cloud',
     title: 'Getting text and files from an Android phone to a Windows laptop, without the cloud',
-    seoTitle: 'Android to Windows Clipboard & Files Without Cloud | BuiltbyGSV',
+    seoTitle: 'Send Files from Android to Windows, No Cloud | BuiltbyGSV',
     description:
       'Stop emailing yourself. A fair comparison of Phone Link, Quick Share and WhatsApp-to-self, and how LocalDrop shares to the Windows clipboard over local Wi-Fi.',
     excerpt:
@@ -165,7 +165,7 @@ export const problemGuides: BlogPost[] = [
     slug: 'clip-livestream-highlights-into-shorts-locally',
     path: '/insights/clip-livestream-highlights-into-shorts-locally',
     title: 'Turning livestream highlights into Shorts without scrubbing hours of VOD',
-    seoTitle: 'Clip Livestream Highlights into Shorts Automatically | BuiltbyGSV',
+    seoTitle: 'Clip Livestream Highlights into Shorts | BuiltbyGSV',
     description:
       'How rolling buffers, chat spikes, laughter detection and Whisper captions find stream highlights, and how LiveClip AI does it locally with no paid APIs.',
     excerpt:
@@ -242,7 +242,7 @@ export const problemGuides: BlogPost[] = [
     slug: 'organise-family-medical-records-india',
     path: '/insights/organise-family-medical-records-india',
     title: 'Keeping a family’s medical records in order in India',
-    seoTitle: 'Organise Family Medical Records & Prescriptions in India | BuiltbyGSV',
+    seoTitle: 'Organise Family Medical Records in India | BuiltbyGSV',
     description:
       'A practical system for prescriptions, lab reports and discharge summaries, how ABHA fits in, and what a patient-owned medical record app must get right.',
     excerpt:
@@ -318,7 +318,7 @@ export const problemGuides: BlogPost[] = [
     slug: 'who-owns-your-website-domain-hosting-code',
     path: '/insights/who-owns-your-website-domain-hosting-code',
     title: 'Who really owns your website? Domain, hosting and code',
-    seoTitle: 'Who Owns Your Website? Domain & Code Ownership in India | BuiltbyGSV',
+    seoTitle: 'Who Owns Your Website, Domain and Code? | BuiltbyGSV',
     description:
       'How to check who controls your domain, hosting and code, how to get your .in domain back from a previous web designer, and what to put in the contract next time.',
     excerpt:
@@ -394,7 +394,7 @@ export const problemGuides: BlogPost[] = [
     slug: 'compare-website-quotes-india',
     path: '/insights/compare-website-quotes-india',
     title: 'How to compare three website quotes that look nothing alike',
-    seoTitle: 'How to Compare Website Development Quotes in India | BuiltbyGSV',
+    seoTitle: 'How to Compare Website Quotes in India | BuiltbyGSV',
     description:
       'Why one developer quotes ₹8,000, another ₹50,000 and a third a monthly fee, and a line-by-line method to compare website quotes fairly before you choose.',
     excerpt:
@@ -544,7 +544,7 @@ export const problemGuides: BlogPost[] = [
     slug: 'mvp-development-cost-india',
     path: '/insights/mvp-development-cost-india',
     title: 'What an MVP really costs to build in India, and what moves the price',
-    seoTitle: 'MVP Development Cost in India (2026): What Drives It | BuiltbyGSV',
+    seoTitle: 'MVP Development Cost in India (2026) | BuiltbyGSV',
     description:
       'Published MVP prices in India vary tenfold. The six scope decisions that drive cost, how freelancers, agencies and studios differ, and how to get comparable quotes.',
     excerpt:
@@ -702,7 +702,7 @@ export const problemGuides: BlogPost[] = [
     title: 'Should your business website be in Tamil, English or both?',
     seoTitle: 'Tamil & English Bilingual Website: When It Pays | BuiltbyGSV',
     description:
-      'When a Tamil version of your website brings real customers, how to structure a bilingual site so Google indexes both languages, and the mistakes that waste the effort.',
+      'When a Tamil version of your website brings customers, how to structure a bilingual site so Google indexes both languages, and mistakes to avoid.',
     excerpt:
       'Many customers in Tamil Nadu and Puducherry search in English but read more comfortably in Tamil. Here is how to decide, and how to build a second language properly instead of a translate button.',
     category: 'Search visibility',
@@ -777,7 +777,7 @@ export const problemGuides: BlogPost[] = [
     slug: 'gst-invoices-and-payments-in-your-first-web-app',
     path: '/insights/gst-invoices-and-payments-in-your-first-web-app',
     title: 'Payments, subscriptions and GST invoices in your first web app',
-    seoTitle: 'Payments, Subscriptions & GST Invoices in Indian Apps | BuiltbyGSV',
+    seoTitle: 'Payments & GST Invoices in Your First App | BuiltbyGSV',
     description:
       'What an Indian MVP needs for payments: one-time versus recurring, RBI e-mandate rules, GST invoice fields, e-invoicing thresholds and what to postpone until later.',
     excerpt:
@@ -854,9 +854,9 @@ export const problemGuides: BlogPost[] = [
     slug: 'google-business-profile-suspended-fix',
     path: '/insights/google-business-profile-suspended-fix',
     title: 'Google Business Profile suspended? Causes and how to appeal',
-    seoTitle: 'Google Business Profile Suspended: Causes & Appeal Steps | BuiltbyGSV',
+    seoTitle: 'Google Business Profile Suspended? How to Fix | BuiltbyGSV',
     description:
-      'Why Google suspends business profiles, how a suspension differs from an unverified profile, what to fix before appealing, and the evidence that supports reinstatement.',
+      'Why Google suspends business profiles, how that differs from an unverified one, what to fix before appealing, and the evidence that gets it reinstated.',
     excerpt:
       'A suspended profile disappears from Maps exactly when customers are looking. Most suspensions trace back to a handful of guideline problems. Fix those first, then appeal with evidence.',
     category: 'Search visibility',
@@ -935,7 +935,7 @@ export const problemGuides: BlogPost[] = [
     slug: 'make-a-hackathon-project-shippable',
     path: '/insights/make-a-hackathon-project-shippable',
     title: 'Turning a hackathon project into something people can actually use',
-    seoTitle: 'Make Your Hackathon Project Shippable: A Student Guide | BuiltbyGSV',
+    seoTitle: 'Make Your Hackathon Project Shippable | BuiltbyGSV',
     description:
       'Most hackathon builds die the week after judging. A practical checklist for students to turn a demo into a deployed product and a stronger portfolio story.',
     excerpt:
@@ -1159,7 +1159,7 @@ export const problemGuides: BlogPost[] = [
     slug: 'brief-an-ai-chatbot-that-does-not-make-things-up',
     path: '/insights/brief-an-ai-chatbot-that-does-not-make-things-up',
     title: 'How to brief an AI chatbot that does not make things up about your business',
-    seoTitle: 'AI Chatbot for Your Business Without Hallucinations | BuiltbyGSV',
+    seoTitle: 'Brief an AI Chatbot That Won’t Make Things Up | BuiltbyGSV',
     description:
       'Why business chatbots invent prices and policies, how grounding answers in your own documents works, and the brief and tests to agree before anyone builds one.',
     excerpt:

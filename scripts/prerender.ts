@@ -6,7 +6,7 @@ import auditData from '../src/data/websiteAudits.json';
 import { CAPABILITIES, DELIVERY_STEPS, PRINCIPLES, STUDIO } from '../src/data/studio.ts';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { BLOG_INDEX_METADATA, blogPosts } from '../src/blog.ts';
+import { BLOG_INDEX_METADATA, blogPosts, relatedBlogPosts } from '../src/blog.ts';
 import { contentPages } from '../src/contentPages.ts';
 import { PROJECTS, SERVICES } from '../src/data/mockData.ts';
 import { appRouteMetadata, notFoundMetadata } from '../src/routes.ts';
@@ -23,7 +23,7 @@ import {
   createStudentPageSchema, LAST_CHECKED, PACK_EXTRAS, STUDENT_FAQS, STUDENT_PAGE, STUDENT_SOURCES, STUDENT_TOOLS,
 } from '../src/content/studentTools.ts';
 import { CONNECT_PAGE, DEVDAY_PAGE, HOME_APPS, TOUR_PAGE } from '../src/content/devday.ts';
-import { CONTACT_FAQS, CONTACT_LINKS, CONTACT_SECTIONS, groupPostsByTopic, INSIGHTS_INTRO } from '../src/content/hubPages.ts';
+import { CONTACT_FAQS, CONTACT_LINKS, CONTACT_SECTIONS, FOOTER_GUIDES, groupPostsByTopic, INSIGHTS_INTRO } from '../src/content/hubPages.ts';
 
 const distDir = resolve('dist');
 const template = await readFile(resolve(distDir, 'index.html'), 'utf8');
@@ -316,6 +316,8 @@ const renderSnapshot = (page: RenderPage) => `
     </article>
     <footer style="border-top:1px solid #d9dfdd;margin-top:52px;padding-top:24px">
       <p style="font-weight:700">Have a project to discuss? <a href="/contact" style="color:#0F8B75">Contact BuiltbyGSV</a>.</p>
+      <p style="line-height:1.9"><a href="/faq" style="color:#087260">FAQs</a> · <a href="/pricing" style="color:#087260">Pricing &amp; scope</a> · <a href="/website-information" style="color:#087260">Website &amp; enquiries</a> · <a href="/trust" style="color:#087260">Registration &amp; audits</a></p>
+      <nav aria-label="Guides"><p style="font-weight:700;margin-bottom:6px">Guides</p><ul style="line-height:1.9">${FOOTER_GUIDES.map(guide => `<li><a href="${guide.href}" style="color:#087260">${escapeHtml(guide.label)}</a></li>`).join('')}<li><a href="/insights" style="color:#087260">All guides</a></li></ul></nav>
     </footer>
   </main>
   <!-- SEO_SNAPSHOT_END -->`;
@@ -570,6 +572,9 @@ const blogRenderPages: RenderPage[] = blogPosts.map((post) => ({
     ...(post.faqs?.length ? [{ heading: 'Frequently asked questions', paragraphs: post.faqs.map((faq) => `${faq.question} ${faq.answer}`) }] : []),
     ...(post.related?.length ? [{ heading: 'Related BuiltbyGSV pages', links: post.related.map((link) => ({ label: link.label, href: link.path })) }] : []),
     ...(post.sources?.length ? [{ heading: 'Sources and project links', links: post.sources.map((source) => ({ label: source.label, href: source.url })) }] : []),
+    // Mirrors "Continue reading" on the rendered page: guides link to each other,
+    // not only back to /insights.
+    { heading: 'Continue reading', links: relatedBlogPosts(post).map((related) => ({ label: related.title, href: related.path })) },
   ],
   schemaNodes: createBlogPostSchema(post) as Record<string, unknown>[],
 }));
@@ -760,15 +765,24 @@ const CHANGE_FREQUENCY: { match: (path: string) => boolean; freq: string; priori
   { match: () => true, freq: 'monthly', priority: '0.8' },
 ];
 
+/**
+ * Last date the shared page shell (navigation, footer, copy blocks) changed. Pages
+ * without their own date use it, so every URL carries a lastmod. Bump it whenever a
+ * change touches every page, and only then, so Google can keep trusting it.
+ */
+const SITE_CONTENT_UPDATED = '2026-12-06';
+
 const sitemapXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
   ...allRenderPages.map((page) => {
     const rule = CHANGE_FREQUENCY.find((entry) => entry.match(page.path))!;
-    const lastmod =
+    // A page-specific date is only used when it is newer than the shared shell.
+    const own =
       blogPosts.find((post) => post.path === page.path)?.updated ??
       (page.path === STUDENT_PAGE.path ? STUDENT_PAGE.updated :
         page.path === '/trust' ? BUSINESS_REGISTRATION.reviewedDate : undefined);
+    const lastmod = own && own > SITE_CONTENT_UPDATED ? own : SITE_CONTENT_UPDATED;
     return [
       '  <url>',
       `    <loc>${SITE_URL}${page.path === '/' ? '/' : page.path}</loc>`,

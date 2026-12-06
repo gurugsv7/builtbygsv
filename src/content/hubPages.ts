@@ -97,6 +97,22 @@ export const INSIGHTS_TOPICS: InsightsTopic[] = [
   },
 ];
 
+/**
+ * Guides linked from the footer of every page, so they are never reachable only
+ * through /insights. Pick ones that are newer or answer a buying decision.
+ */
+export const FOOTER_GUIDES: { href: string; label: string }[] = [
+  { href: '/insights/mvp-development-cost-india', label: 'MVP cost in India' },
+  { href: '/insights/compare-website-quotes-india', label: 'Comparing website quotes' },
+  { href: '/insights/who-owns-your-website-domain-hosting-code', label: 'Who owns your website' },
+  { href: '/insights/website-maintenance-cost-after-launch', label: 'Website maintenance cost' },
+  { href: '/insights/whatsapp-business-app-vs-api-clinics-shops', label: 'WhatsApp app vs API' },
+  { href: '/insights/clinic-appointment-system-build-or-subscribe', label: 'Clinic appointment systems' },
+];
+
+/** The topic a guide belongs to, if any. */
+export const topicForSlug = (slug: string) => INSIGHTS_TOPICS.find((topic) => topic.slugs.includes(slug));
+
 /** Groups posts by topic, keeping topic order, and collects any unlisted posts at the end. */
 export function groupPostsByTopic<T extends { slug: string }>(posts: T[]) {
   const bySlug = new Map(posts.map((post) => [post.slug, post]));

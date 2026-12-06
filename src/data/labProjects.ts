@@ -219,7 +219,7 @@ export const LAB_PROJECTS: Project[] = [
     year: '2026',
     featured: true,
     detailData: {
-      seoTitle: 'Karaikal One: Local Services, Transport & Community | BuiltbyGSV',
+      seoTitle: 'Karaikal One: Local Services & Transport | BuiltbyGSV',
       seoDescription: 'Karaikal One helps residents find local transport, services and community information through a clear, mobile-first experience for Karaikal.',
       publicImageUrl: og('karaikal-one'),
       answerBlock: {

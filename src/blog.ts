@@ -1,5 +1,6 @@
 import { guideSections } from './content/reelPressGuide';
 import { problemGuides } from './content/problemGuides';
+import { topicForSlug } from './content/hubPages';
 
 export interface BlogSection {
   heading: string;
@@ -482,7 +483,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'thanjavur-business-digital-checklist',
     path: '/insights/thanjavur-business-digital-checklist',
     title: 'A digital checklist for established Thanjavur businesses',
-    seoTitle: 'Digital Checklist for Thanjavur & Tanjore Businesses | BuiltbyGSV',
+    seoTitle: 'Digital Checklist for Thanjavur Businesses | BuiltbyGSV',
     description:
       'What an established Thanjavur manufacturer, trader, school or clinic should fix first online, ordered by return rather than by how modern it sounds.',
     excerpt:
@@ -677,11 +678,17 @@ export const blogPosts: BlogPost[] = [
 export const getBlogPost = (pathname: string) =>
   blogPosts.find((post) => post.path === pathname.replace(/\/$/, '') || post.path === pathname);
 
-/** Articles a reader of `post` is most likely to want next: same category first, then newest. */
-export const relatedBlogPosts = (post: BlogPost, count = 2) =>
-  blogPosts
+/**
+ * Articles a reader of `post` is most likely to want next: same /insights topic
+ * first, then same category, then newest. Four links per guide keep every guide
+ * reachable from several others instead of only from /insights.
+ */
+export const relatedBlogPosts = (post: BlogPost, count = 4) => {
+  const topic = topicForSlug(post.slug)?.id;
+  const score = (candidate: BlogPost) =>
+    (topic && topicForSlug(candidate.slug)?.id === topic ? 2 : 0) + (candidate.category === post.category ? 1 : 0);
+  return blogPosts
     .filter((candidate) => candidate.slug !== post.slug)
-    .sort((a, b) =>
-      Number(b.category === post.category) - Number(a.category === post.category)
-      || b.published.localeCompare(a.published))
+    .sort((a, b) => score(b) - score(a) || b.published.localeCompare(a.published))
     .slice(0, count);
+};
