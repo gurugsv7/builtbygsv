@@ -333,7 +333,7 @@ export const createJobPostingSchema = (job: JobPostingInput) => {
     hiringOrganization: { '@type': 'Organization', name: brandEntity.studioName, sameAs: SITE_URL, '@id': `${SITE_URL}/#organization` },
     jobLocationType: 'TELECOMMUTE',
     applicantLocationRequirements: { '@type': 'Country', name: 'India' },
-    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: 'IN' } },
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' } },
     industries: 'Software development',
   };
 };
