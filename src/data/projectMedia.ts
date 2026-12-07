@@ -2,6 +2,7 @@
 /** Real captures of each build, composed into covers by device frame. Folder name → project id. */
 const captured = import.meta.glob<string>(['../assets/*/*.webp', '!../assets/neon-rail/*.webp'], { eager: true, import: 'default' });
 const CAPTURE_FOLDERS: Record<string, string> = {
+  'mediface-health-record': 'mediface',
   'striatum-4-symposium-platform': 'striatum',
   'karaikal-one': 'karaikal-one',
   's4skillup': 's4skillup',
@@ -24,6 +25,7 @@ export const projectMedia: Record<string, { hero?: string; story?: string; glimp
 
 /** Per-project colours for covers and stages. Anything not listed uses the studio teal. */
 export const PROJECT_THEMES: Record<string, { bg: string; accent: string; dark?: boolean }> = {
+  'mediface-health-record': { bg: '#EAF1FB', accent: '#1E4FA3' },
   's4skillup': { bg: '#E8EDFF', accent: '#2946E9' },
   'thaai-clinic-website': { bg: '#FBE4EE', accent: '#E11D48' },
   'striatum-4-symposium-platform': { bg: '#E8F1FB', accent: '#1D4ED8' },

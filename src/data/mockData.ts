@@ -1,5 +1,6 @@
 import { Project, ServiceDetail, NotificationItem } from '../types';
 import { S4SKILLUP } from './s4skillup';
+import { MEDIFACE } from './mediface';
 import { LAB_PROJECTS } from './labProjects';
 import { EXCLUDED_EVIDENCE_PROJECTS } from './credibility';
 
@@ -95,9 +96,10 @@ const CORE_PROJECTS: Project[] = [
   }
 ];
 
-/** Featured product first, followed by public lab builds and the clinic concept. */
+/** Featured products first, followed by public lab builds and the clinic concept. */
 const coreById = (id: string) => CORE_PROJECTS.find((project) => project.id === id)!;
 export const PROJECTS: Project[] = [
+  MEDIFACE,
   S4SKILLUP,
   ...LAB_PROJECTS.filter(project => !EXCLUDED_EVIDENCE_PROJECTS.includes(project.id)),
   coreById('thaai-clinic-website'),

@@ -109,6 +109,13 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.builtbygsv.in/projects/mediface-health-record</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.builtbygsv.in/og/projects/mediface-health-record.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.builtbygsv.in/projects/s4skillup</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>

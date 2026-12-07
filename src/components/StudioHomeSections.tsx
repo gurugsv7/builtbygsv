@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { Project, ScreenType } from '../types';
 import { PROJECTS } from '../data/mockData';
-import { FEATURED_WORK, WORK_SUMMARIES } from '../data/studio';
+import { FEATURED_CARD, FEATURED_WORK, WORK_SUMMARIES } from '../data/studio';
 import { projectMedia, projectTheme } from '../data/projectMedia';
 import { CapabilityExplorer } from './visuals/CapabilityExplorer';
 import { ProcessRail } from './visuals/ProcessRail';
@@ -84,6 +84,7 @@ function ProductSystemDiagram() {
 export function StudioHomeSections({ onNavigate, onOpenProjectDetail, onOpenStartProject }: Props) {
   const work = FEATURED_WORK.flatMap(id => PROJECTS.filter(project => project.id === id));
   const [featured, ...others] = work;
+  const card = FEATURED_CARD[featured.id] ?? { eyebrow: `Product development · ${featured.category}`, stack: featured.tags.join(' · '), imageAlt: 'interface' };
   return <div className="space-y-20 pb-12 pt-10 lg:space-y-28 lg:pt-16">
     <section aria-labelledby="home-capabilities" className="border-t border-slate-200 pt-10 lg:pt-14">
       <div className="mb-10 grid gap-6 lg:grid-cols-[.95fr_1.05fr] lg:items-end xl:gap-14">
@@ -106,16 +107,16 @@ export function StudioHomeSections({ onNavigate, onOpenProjectDetail, onOpenStar
       <Reveal>
         <a href={`/projects/${featured.id}`} onClick={event => openInApp(event, () => onOpenProjectDetail(featured))} id="btn-explore-case-study" className="group grid w-full gap-8 overflow-hidden rounded-[2rem] bg-[#09121F] p-7 text-left text-white lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:p-10">
           <div>
-            <Eyebrow dark>Product development · Career platform</Eyebrow>
+            <Eyebrow dark>{card.eyebrow}</Eyebrow>
             <h3 className="mt-4 text-4xl font-extrabold tracking-tight">{featured.title}</h3>
             <div className="mt-6"><SummaryRows id={featured.id} dark /></div>
-            <p className="mt-5 font-mono text-xs text-slate-400">React · TypeScript · Supabase · Tailwind CSS</p>
+            <p className="mt-5 font-mono text-xs text-slate-400">{card.stack}</p>
             <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-emerald-400"><span className="u-link">Explore Case Study</span> <ArrowRight className="nudge-r h-4 w-4" /></span>
           </div>
           <div className="relative">
             <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(#10B981_1px,transparent_1px)] [background-size:16px_16px] opacity-20" />
             <div className="zoom-frame relative rounded-2xl">
-              <img src={projectMedia[featured.id]?.hero} alt={`${featured.title}: career platform on desktop and mobile`} loading="lazy" className="max-h-96 w-full object-contain" />
+              <img src={projectMedia[featured.id]?.hero} alt={`${featured.title}: ${card.imageAlt}`} loading="lazy" className="max-h-96 w-full object-contain" />
             </div>
           </div>
         </a>

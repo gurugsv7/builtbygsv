@@ -29,6 +29,10 @@ export const DELIVERY_STEPS = [
 
 /** One-line problem and delivery summaries, condensed from each project's case study. */
 export const WORK_SUMMARIES: Record<string, { problem: string; built: string }> = {
+  'mediface-health-record': {
+    problem: 'Health history lives in folders of paper records, and prescriptions can disagree on the same medicine.',
+    built: 'A patient-owned record app that reads pages on the phone, keeps only confirmed facts and prepares a visit summary.',
+  },
   'reelcut-ai-video-editor': {
     problem: 'Turning long recordings into short reels takes hours of trimming, captioning and reframing.',
     built: 'An AI-assisted editor with transcript editing, silence removal, word-timed captions and vertical reframing.',
@@ -63,5 +67,11 @@ export const WORK_SUMMARIES: Record<string, { problem: string; built: string }> 
   },
 };
 
+/** Copy for the large featured card on the home page; the first FEATURED_WORK entry is shown there. */
+export const FEATURED_CARD: Record<string, { eyebrow: string; stack: string; imageAlt: string }> = {
+  'mediface-health-record': { eyebrow: 'Product development · Health records', stack: 'React · TypeScript · Supabase · Capacitor', imageAlt: 'patient health record app on Android and iOS' },
+  's4skillup': { eyebrow: 'Product development · Career platform', stack: 'React · TypeScript · Supabase · Tailwind CSS', imageAlt: 'career platform on desktop and mobile' },
+};
+
 /** Projects highlighted in the Work page's desktop index and mobile spotlight, in order. */
-export const FEATURED_WORK = ['s4skillup', 'kamayuu-card-game', 'striatum-4-symposium-platform', 'reelcut-ai-video-editor', 'karaikal-one'];
+export const FEATURED_WORK = ['mediface-health-record', 's4skillup', 'kamayuu-card-game', 'striatum-4-symposium-platform', 'reelcut-ai-video-editor', 'karaikal-one'];
