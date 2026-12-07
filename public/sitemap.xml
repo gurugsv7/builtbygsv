@@ -137,11 +137,32 @@
     <image:image><image:loc>https://www.builtbygsv.in/og/projects/striatum-4-symposium-platform.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.builtbygsv.in/projects/reelcut-ai-video-editor</loc>
+    <loc>https://www.builtbygsv.in/projects/liveclip-ai</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://www.builtbygsv.in/og/projects/reelcut-ai-video-editor.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.builtbygsv.in/og/projects/liveclip-ai.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.builtbygsv.in/projects/rivo-fitness-duels</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.builtbygsv.in/og/projects/rivo-fitness-duels.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.builtbygsv.in/projects/nextchair-barbershop-queue</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.builtbygsv.in/og/projects/nextchair-barbershop-queue.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.builtbygsv.in/projects/tablereturn-restaurant-rewards</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.builtbygsv.in/og/projects/tablereturn-restaurant-rewards.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.builtbygsv.in/projects/tempo-word-game</loc>

@@ -232,7 +232,7 @@ export const problemGuides: BlogPost[] = [
     related: [
       { path: '/services/ai-solutions', label: 'AI solutions' },
       { path: '/insights/reel-press-workflow', label: 'How we made a reel without a video editor' },
-      { path: '/projects/reelcut-ai-video-editor', label: 'ReelCut AI video editor case study' },
+      { path: '/projects/liveclip-ai', label: 'LiveClip AI case study' },
     ],
     sources: [
       { label: 'LiveClip AI source (GitHub)', url: 'https://github.com/gurugsv7/liveclip-ai' },

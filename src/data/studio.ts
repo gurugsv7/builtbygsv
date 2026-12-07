@@ -33,9 +33,21 @@ export const WORK_SUMMARIES: Record<string, { problem: string; built: string }> 
     problem: 'Health history lives in folders of paper records, and prescriptions can disagree on the same medicine.',
     built: 'A patient-owned record app that reads pages on the phone, keeps only confirmed facts and prepares a visit summary.',
   },
-  'reelcut-ai-video-editor': {
-    problem: 'Turning long recordings into short reels takes hours of trimming, captioning and reframing.',
-    built: 'An AI-assisted editor with transcript editing, silence removal, word-timed captions and vertical reframing.',
+  'liveclip-ai': {
+    problem: 'Clippers watch hours of live footage across several streams to catch a few seconds worth posting.',
+    built: 'A local app that watches four streams, detects highlights and exports captioned 9:16 reels.',
+  },
+  'rivo-fitness-duels': {
+    problem: 'Fitness apps track workouts but give people little reason to come back tomorrow.',
+    built: 'A competition app with camera-counted reps, ranked Duels, GPS Ghosts and seven-day Team Wars.',
+  },
+  'nextchair-barbershop-queue': {
+    problem: 'Walk-in customers wait on the bench or keep calling the barbershop to ask how long.',
+    built: 'A live queue customers join by phone, with honest wait ranges and WhatsApp updates.',
+  },
+  'tablereturn-restaurant-rewards': {
+    problem: 'Small restaurants rarely know their guests or how to bring them back.',
+    built: 'QR rewards for the next visit, a consent-based guest list and offers that show who returned.',
   },
   's4skillup': {
     problem: 'Career preparation is split across role lists, learning plans, resume files and application notes.',
@@ -66,4 +78,4 @@ export const FEATURED_CARD: Record<string, { eyebrow: string; stack: string; ima
 };
 
 /** Projects highlighted in the Work page's desktop index and mobile spotlight, in order. */
-export const FEATURED_WORK = ['mediface-health-record', 's4skillup', 'kamayuu-card-game', 'striatum-4-symposium-platform', 'reelcut-ai-video-editor'];
+export const FEATURED_WORK = ['mediface-health-record', 's4skillup', 'liveclip-ai', 'rivo-fitness-duels', 'nextchair-barbershop-queue', 'tablereturn-restaurant-rewards', 'kamayuu-card-game'];

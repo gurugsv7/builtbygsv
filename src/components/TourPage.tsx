@@ -16,7 +16,7 @@ import { DrawnUnderline } from '../motion/primitives';
 /** How long each slide stays up before advancing, in ms. */
 const SLIDE_MS = 6500;
 const TOUR_PROJECTS = [
-  'mediface-health-record', 's4skillup', 'kamayuu-card-game', 'striatum-4-symposium-platform', 'reelcut-ai-video-editor',
+  'mediface-health-record', 's4skillup', 'liveclip-ai', 'rivo-fitness-duels', 'nextchair-barbershop-queue', 'tablereturn-restaurant-rewards', 'kamayuu-card-game', 'striatum-4-symposium-platform',
 ];
 type Slide = { kind: 'intro' } | { kind: 'project'; id: string } | { kind: 'services' } | { kind: 'contact' };
 const SLIDES: Slide[] = [
@@ -176,7 +176,7 @@ const COLLAGE: CollageTile[] = PROJECTS.flatMap((project): CollageTile[] => {
   const media = projectMedia[project.id];
   const src = media?.thumb ?? media?.hero;
   return src ? [{ id: project.id, src }] : [];
-}).flatMap((tile, i) => (REEL_COVERS[i] ? [tile, { id: 'reelcut-ai-video-editor', src: REEL_COVERS[i] }] : [tile]));
+}).flatMap((tile, i) => (REEL_COVERS[i] ? [tile, { id: 'studio-reels', src: REEL_COVERS[i] }] : [tile]));
 const COLUMNS = [0, 1, 2].map((column) => COLLAGE.filter((_, i) => i % 3 === column));
 const STATS = [
   { value: PROJECTS.length, label: 'products built' },

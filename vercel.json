@@ -38,6 +38,11 @@
       "permanent": true
     },
     {
+      "source": "/projects/reelcut-ai-video-editor",
+      "destination": "/projects/liveclip-ai",
+      "permanent": true
+    },
+    {
       "source": "/projects/karaikal-one",
       "destination": "/projects",
       "permanent": true

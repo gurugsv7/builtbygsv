@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode, type UIEvent } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowLeft, ArrowUpRight, Briefcase, Calendar, CalendarDays, ChartLine, ChevronDown, Clapperboard, ExternalLink, GraduationCap, Heart, HeartPulse, LayoutDashboard, Layers, MapPin, Monitor, Spade, Stethoscope, Timer, TrainFront, Video, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Briefcase, Calendar, CalendarDays, ChartLine, ChevronDown, Clapperboard, Dumbbell, ExternalLink, GraduationCap, Heart, HeartPulse, LayoutDashboard, Layers, MapPin, Monitor, Scissors, Spade, Stethoscope, Timer, TrainFront, UtensilsCrossed, Video, type LucideIcon } from 'lucide-react';
 import type { Project } from '../../types';
 import { projectMedia, projectTheme } from '../../data/projectMedia';
 import { WORK_SUMMARIES } from '../../data/studio';
@@ -15,7 +15,7 @@ interface Props {
   onOpenStartProject: () => void;
 }
 
-export const PROJECT_ICONS: Record<string, LucideIcon> = { Video, Heart, CalendarDays, Stethoscope, MapPin, TrainFront, Spade, Timer, ChartLine, LayoutDashboard, Clapperboard, GraduationCap, HeartPulse };
+export const PROJECT_ICONS: Record<string, LucideIcon> = { Video, Heart, CalendarDays, Stethoscope, MapPin, TrainFront, Spade, Timer, ChartLine, LayoutDashboard, Clapperboard, GraduationCap, HeartPulse, Dumbbell, Scissors, UtensilsCrossed };
 const ICONS = PROJECT_ICONS;
 
 /**

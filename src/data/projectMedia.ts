@@ -3,6 +3,10 @@
 const captured = import.meta.glob<string>(['../assets/*/*.webp', '!../assets/neon-rail/*.webp'], { eager: true, import: 'default' });
 const CAPTURE_FOLDERS: Record<string, string> = {
   'mediface-health-record': 'mediface',
+  'liveclip-ai': 'liveclip-ai',
+  'rivo-fitness-duels': 'rivo',
+  'nextchair-barbershop-queue': 'nextchair',
+  'tablereturn-restaurant-rewards': 'tablereturn',
   'striatum-4-symposium-platform': 'striatum',
   's4skillup': 's4skillup',
   'kamayuu-card-game': 'kamayuu',
@@ -29,6 +33,9 @@ export const PROJECT_THEMES: Record<string, { bg: string; accent: string; dark?:
   'striatum-4-symposium-platform': { bg: '#E8F1FB', accent: '#1D4ED8' },
   'kamayuu-card-game': { bg: '#1C1712', accent: '#CA8A04', dark: true },
   'tempo-word-game': { bg: '#FFF1E6', accent: '#E85D22' },
-  'reelcut-ai-video-editor': { bg: '#1C1916', accent: '#FF5A36', dark: true },
+  'liveclip-ai': { bg: '#F3EEE5', accent: '#B8322A' },
+  'rivo-fitness-duels': { bg: '#16181A', accent: '#FF6A2B', dark: true },
+  'nextchair-barbershop-queue': { bg: '#F5EBDD', accent: '#9C3B1E' },
+  'tablereturn-restaurant-rewards': { bg: '#F6EDE2', accent: '#8E3A1F' },
 };
 export const projectTheme = (id: string) => PROJECT_THEMES[id] ?? { bg: '#E2F1ED', accent: '#0F8B75' };

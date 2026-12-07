@@ -14,14 +14,8 @@ from playwright.sync_api import sync_playwright
 BASE = 'http://localhost:3000'
 OUT = Path(__file__).resolve().parent.parent / 'public' / 'og' / 'projects'
 
-CARDS = [
-    {
-        'id': 'reelcut-ai-video-editor',
-        'title': 'Reelcut',
-        'subtitle': 'AI-assisted editing that turns long recordings into captioned reels.',
-        'bg': '#1C1916', 'accent': '#FF5A36', 'text': '#FFFFFF', 'muted': '#D6D3D1', 'dot': 'rgba(255,255,255,.10)',
-    },
-]
+# Every current project has captured screens, so no concept cards are needed right now.
+CARDS = []
 
 COMPOSE = """
 (card) => {
