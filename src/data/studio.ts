@@ -78,4 +78,4 @@ export const FEATURED_CARD: Record<string, { eyebrow: string; stack: string; ima
 };
 
 /** Projects highlighted in the Work page's desktop index and mobile spotlight, in order. */
-export const FEATURED_WORK = ['mediface-health-record', 's4skillup', 'liveclip-ai', 'rivo-fitness-duels', 'nextchair-barbershop-queue', 'tablereturn-restaurant-rewards', 'kamayuu-card-game'];
+export const FEATURED_WORK = ['mediface-health-record', 's4skillup', 'liveclip-ai', 'rivo-fitness-duels', 'kamayuu-card-game'];
