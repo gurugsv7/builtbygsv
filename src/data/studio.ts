@@ -49,10 +49,6 @@ export const WORK_SUMMARIES: Record<string, { problem: string; built: string }> 
     problem: 'Symposium attendees need one place to discover activities, apply for delegate access and manage registrations.',
     built: 'An event site with searchable listings, delegate access, registration and cart flows, payment-proof submission and organizer review.',
   },
-  'karaikal-one': {
-    problem: 'Transport, local services and community help depend on scattered information, calls and informal messages.',
-    built: 'One accessible interface for buses, trains, service providers, community requests and local guidance.',
-  },
   'kamayuu-card-game': {
     problem: 'Many card games rely on visible information, leaving room for one built around memory and reading the table.',
     built: 'A card game with solo practice against AI and private online tables for friends.',
@@ -60,10 +56,6 @@ export const WORK_SUMMARIES: Record<string, { problem: string; built: string }> 
   'tempo-word-game': {
     problem: 'Word puzzles often reveal answers or allow partial and repeated selections.',
     built: 'A timed four-letter game where players build words from shuffled tiles before the clock runs out.',
-  },
-  'gsv-os-studio-operations': {
-    problem: 'Studio work gets hard to track when decisions and client details live across chats, sheets and tabs.',
-    built: 'An internal platform for leads, clients, proposals, delivery, finance, maintenance and decisions.',
   },
 };
 
@@ -74,4 +66,4 @@ export const FEATURED_CARD: Record<string, { eyebrow: string; stack: string; ima
 };
 
 /** Projects highlighted in the Work page's desktop index and mobile spotlight, in order. */
-export const FEATURED_WORK = ['mediface-health-record', 's4skillup', 'kamayuu-card-game', 'striatum-4-symposium-platform', 'reelcut-ai-video-editor', 'karaikal-one'];
+export const FEATURED_WORK = ['mediface-health-record', 's4skillup', 'kamayuu-card-game', 'striatum-4-symposium-platform', 'reelcut-ai-video-editor'];

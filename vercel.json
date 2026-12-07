@@ -38,6 +38,16 @@
       "permanent": true
     },
     {
+      "source": "/projects/karaikal-one",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/gsv-os-studio-operations",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
       "source": "/projects/pulse-personal-finance-analyst",
       "destination": "/projects",
       "permanent": true
