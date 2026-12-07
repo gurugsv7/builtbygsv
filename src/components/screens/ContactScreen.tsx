@@ -3,10 +3,9 @@ import {
   ArrowUpRight,
   Check,
   Mail,
-  Phone,
   Send,
 } from 'lucide-react';
-import { BrandMark, WhatsappMark } from '../BrandIcons';
+import { BrandMark } from '../BrandIcons';
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ChevronRight, FileText } from 'lucide-react';
@@ -20,9 +19,6 @@ interface ContactScreenProps {
   onBack: () => void;
   onStartProject: () => void;
 }
-
-const phoneHref = `tel:${brandEntity.phone.replace(/[^+\d]/g, '')}`;
-const whatsappHref = `https://wa.me/${brandEntity.phone.replace(/\D/g, '')}`;
 
 const FIRST_MESSAGE = ['The problem you need to solve', 'Who will use the product', 'What you use today', 'Any fixed launch date'];
 
@@ -89,8 +85,7 @@ function MobileContact({ onBack, onStartProject }: ContactScreenProps) {
   const toggle = (item: string) => setTicked((list) => (list.includes(item) ? list.filter((entry) => entry !== item) : [...list, item]));
   const channels = [
     { href: `mailto:${brandEntity.email}`, label: 'Email', icon: Mail, tone: 'bg-[#E2F1ED] text-[#0F8B75]', external: false },
-    { href: phoneHref, label: 'Call', icon: Phone, tone: 'bg-[#FDF1E7] text-[#E85D22]', external: false },
-    { href: whatsappHref, label: 'WhatsApp', icon: WhatsappMark, tone: 'bg-[#25D366] text-white', external: true },
+    { href: '/start-project', label: 'Project brief', icon: FileText, tone: 'bg-[#FDF1E7] text-[#E85D22]', external: false },
   ];
 
   return (
@@ -115,7 +110,7 @@ function MobileContact({ onBack, onStartProject }: ContactScreenProps) {
         <p className="mt-3 text-xs font-medium leading-6 text-slate-600">Share what is slowing your team down, who the product needs to help and what already exists. We&apos;ll help define a sensible first version.</p>
       </motion.section>
 
-      <motion.ul className="grid grid-cols-3 gap-2.5" aria-label="Contact options" initial="hidden" animate="shown" variants={groupVariants}>
+      <motion.ul className="grid grid-cols-2 gap-2.5" aria-label="Contact options" initial="hidden" animate="shown" variants={groupVariants}>
         {channels.map(({ href, label, icon: Icon, tone, external }) => (
           <motion.li key={label} variants={itemVariants}>
             <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
@@ -126,7 +121,7 @@ function MobileContact({ onBack, onStartProject }: ContactScreenProps) {
           </motion.li>
         ))}
       </motion.ul>
-      <p className="-mt-2 text-center text-[10px] font-semibold text-slate-500">{brandEntity.email} · {brandEntity.phone}</p>
+      <p className="-mt-2 text-center text-[10px] font-semibold text-slate-500">{brandEntity.email}</p>
 
       <button type="button" onClick={onStartProject} id="btn-contact-start-project"
         className="relative w-full overflow-hidden rounded-3xl bg-[#101A19] p-5 text-left text-white shadow-lg transition-transform active:scale-[0.99]">
@@ -208,8 +203,6 @@ function DesktopContact({ onBack, onStartProject }: ContactScreenProps) {
   };
   const channels = [
     { href: `mailto:${brandEntity.email}`, label: 'Email', value: brandEntity.email, icon: Mail, tone: 'bg-[#E2F1ED] text-[#0F8B75]', external: false },
-    { href: phoneHref, label: 'Phone', value: brandEntity.phone, icon: Phone, tone: 'bg-[#FDF1E7] text-[#E85D22]', external: false },
-    { href: whatsappHref, label: 'WhatsApp', value: 'Message BuiltbyGSV', icon: WhatsappMark, tone: 'bg-[#25D366] text-white', external: true },
   ];
   const next = [
     { title: 'You send the brief', text: 'From your own email, with the file attached or pasted in.' },

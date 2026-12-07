@@ -21,7 +21,6 @@ export function BusinessFooter() {
       <details className="group lg:hidden"><summary className="flex cursor-pointer list-none items-center justify-between text-xs font-extrabold [&::-webkit-details-marker]:hidden">Explore BuiltbyGSV <span className="text-lg text-[#0F8B75] group-open:rotate-45">+</span></summary><div className="py-5">{links}</div><a href={`mailto:${brandEntity.email}`} className="mb-5 inline-block text-xs font-bold text-[#0F8B75]">{brandEntity.email}</a></details>
       <ul className="mt-5 flex flex-wrap gap-2" aria-label="Connect with BuiltbyGSV">
         {([
-          { href: `https://wa.me/${brandEntity.phone.replace(/\D/g, '')}`, label: 'WhatsApp', brand: 'whatsapp' },
           { href: brandEntity.instagram, label: 'Instagram', brand: 'instagram' },
           { href: brandEntity.linkedin, label: 'LinkedIn', brand: 'linkedin' },
           { href: brandEntity.x, label: 'X', brand: 'x' },

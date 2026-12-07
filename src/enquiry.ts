@@ -8,14 +8,14 @@ export type SubmitResult =
 /** True when the site was built with an API endpoint, so forms can submit directly. */
 export const canSubmitOnline = () => Boolean(API_BASE);
 
-/** Sends an enquiry to the API worker. Callers keep email and WhatsApp as fallbacks. */
+/** Sends an enquiry to the API worker. Callers keep email as the fallback. */
 export async function submitEnquiry(
   kind: EnquiryKind,
   answers: Record<string, string>,
   startedAt: number,
   honeypot = '',
 ): Promise<SubmitResult> {
-  if (!API_BASE) return { ok: false, reason: 'unconfigured', message: 'Online sending is not available. Please use email or WhatsApp.' };
+  if (!API_BASE) return { ok: false, reason: 'unconfigured', message: 'Online sending is not available. Please use email instead.' };
   try {
     const response = await fetch(`${API_BASE}/enquiry`, {
       method: 'POST',
@@ -27,8 +27,8 @@ export async function submitEnquiry(
       track(kind === 'brief' ? 'brief_submitted' : 'quick_enquiry_submitted');
       return { ok: true, reference: data.reference };
     }
-    return { ok: false, reason: 'rejected', message: data.error ?? 'We could not send this. Please try again, or use email or WhatsApp.' };
+    return { ok: false, reason: 'rejected', message: data.error ?? 'We could not send this. Please try again, or email us instead.' };
   } catch {
-    return { ok: false, reason: 'network', message: 'No connection to our server. Your answers are still here: try again, or use email or WhatsApp.' };
+    return { ok: false, reason: 'network', message: 'No connection to our server. Your answers are still here: try again, or email us instead.' };
   }
 }

@@ -71,9 +71,8 @@ export function MobileStudioOverview({ recentProject, onNavigate, onOpenProjectD
     <section aria-label="Connect with BuiltbyGSV" className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-2xs">
       <p className="text-xs font-extrabold">Let’s connect</p>
       <p className="mt-0.5 text-[10px] text-slate-500">Say hi from wherever you are.</p>
-      <div className="mt-3 grid grid-cols-5 gap-1">
+      <div className="mt-3 grid grid-cols-4 gap-1">
         {([
-          { href: `https://wa.me/${brandEntity.phone.replace(/\D/g, '')}`, label: 'WhatsApp', brand: 'whatsapp' },
           { href: brandEntity.instagram, label: 'Instagram', brand: 'instagram' },
           { href: brandEntity.linkedin, label: 'LinkedIn', brand: 'linkedin' },
           { href: brandEntity.x, label: 'X', brand: 'x' },

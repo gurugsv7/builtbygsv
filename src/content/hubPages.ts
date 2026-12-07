@@ -155,7 +155,7 @@ export const CONTACT_SECTIONS: ContactSection[] = [
   {
     heading: 'Where we work',
     paragraphs: [
-      'We work with businesses in Karaikal, Puducherry, Thanjavur and Bengaluru, and remotely with teams elsewhere in India. Project conversations can happen in English or Tamil, by email, phone or WhatsApp.',
+      'We work with businesses in Karaikal, Puducherry, Thanjavur and Bengaluru, and remotely with teams elsewhere in India. Project conversations can happen in English or Tamil, by email.',
     ],
     bullets: [
       'Karaikal and Puducherry: business websites, local search, clinic and ecommerce sites, custom software and AI automation',

@@ -2,7 +2,7 @@
 export const DEVDAY_PAGE = {
   path: '/devday',
   title: 'Great to meet you at DevDay | BuiltbyGSV',
-  description: 'Save BuiltbyGSV’s contact, connect on WhatsApp or LinkedIn, and see what BuiltbyGSV is building: web, software and AI products.',
+  description: 'Save BuiltbyGSV’s contact, connect on LinkedIn or Instagram, and see what BuiltbyGSV is building: web, software and AI products.',
 };
 
 /** Full-screen, story-style tour of the work for showing on a phone. Also kept out of the sitemap. */

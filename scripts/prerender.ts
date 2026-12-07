@@ -215,7 +215,7 @@ const staticPageContent: Record<string, Omit<RenderPage, 'path' | 'title' | 'des
       {
         heading: 'What to include',
         paragraphs: ['Describe the problem, who experiences it, what you use today and any fixed launch date. Screenshots or examples help when an existing workflow is involved.'],
-        bullets: ['Email: admin@builtbygsv.in', 'Phone and WhatsApp: +91-74488-65095', 'Location: Karaikal, Puducherry, India'],
+        bullets: ['Email: admin@builtbygsv.in', 'Location: Karaikal, Puducherry, India'],
       },
       {
         heading: 'What happens next',
@@ -824,7 +824,7 @@ const llmsTxt = [
   '> Karaikal, Thanjavur and Bengaluru, and remotely across India. It is a remote studio with no walk-in',
   '> office and no Google Business Profile listing.',
   '',
-  `Contact: admin@builtbygsv.in | +91-74488-65095 | ${SITE_URL}/contact`,
+  `Contact: admin@builtbygsv.in | ${SITE_URL}/contact`,
   '',
   '## Business registration and evidence',
   `Enterprise: ${BUSINESS_REGISTRATION.enterpriseName}. Udyam: ${BUSINESS_REGISTRATION.udyamNumber}. GSTIN: ${BUSINESS_REGISTRATION.gstin}.`,

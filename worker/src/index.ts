@@ -109,7 +109,7 @@ async function handleEnquiry(request: Request, env: Env, ctx: ExecutionContext, 
     .bind(ipHash, now - HOUR)
     .first<{ n: number }>();
   if ((recent?.n ?? 0) >= LIMITS.enquiriesPerHour) {
-    return json({ error: 'Too many enquiries from this connection. Please try again later or message us on WhatsApp.' }, 429, cors);
+    return json({ error: 'Too many enquiries from this connection. Please try again later or email us.' }, 429, cors);
   }
 
   const record = parsed.value;
@@ -214,7 +214,7 @@ export default {
       return json({ error: 'Not found.' }, 404, cors);
     } catch (error) {
       console.error(error);
-      return json({ error: 'Something went wrong. Please message us on WhatsApp or email instead.' }, 500, cors);
+      return json({ error: 'Something went wrong. Please email us instead.' }, 500, cors);
     }
   },
 } satisfies ExportedHandler<Env>;

@@ -10,7 +10,6 @@ export const brandEntity = {
   /** Downloadable contact card for the studio, served from /public. */
   vcard: '/builtbygsv.vcf',
   email: 'admin@builtbygsv.in',
-  phone: '+91-74488-65095',
   location: 'Puducherry, India',
   linkedin: 'https://linkedin.com/in/gurugsv',
   github: 'https://github.com/gurugsv7',
@@ -136,7 +135,6 @@ export const createOrganizationSchema = () => ({
       alternateName: ['Built by GSV'],
       url: SITE_URL,
       email: brandEntity.email,
-      telephone: brandEntity.phone,
       // Only profiles owned by the company itself belong here.
       sameAs: [brandEntity.instagram, brandEntity.x],
       areaServed: [
@@ -163,7 +161,6 @@ export const createOrganizationSchema = () => ({
       contactPoint: {
         '@type': 'ContactPoint',
         email: brandEntity.email,
-        telephone: brandEntity.phone,
         contactType: 'sales',
         areaServed: 'IN',
         availableLanguage: ['English', 'Tamil'],
@@ -177,7 +174,6 @@ export const createOrganizationSchema = () => ({
       image: `${SITE_URL}/og-cover.png`,
       parentOrganization: { '@id': `${SITE_URL}/#organization` },
       email: brandEntity.email,
-      telephone: brandEntity.phone,
       priceRange: 'Custom project pricing',
       areaServed: [
         { '@type': 'City', name: 'Karaikal' },

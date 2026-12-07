@@ -44,7 +44,7 @@ export function QuickEnquiryForm({ idPrefix = 'quick' }: { idPrefix?: string }) 
         <p className="flex items-center gap-2 text-base font-extrabold text-[#0F8B75]"><Check className="h-5 w-5" /> Message received</p>
         <p className="mt-2 text-sm leading-6 text-slate-700">
           Thanks, {values.name.trim().split(' ')[0]}. Your reference is <strong className="font-mono">{reference}</strong>. We will reply
-          {isEmail(values.contact.trim()) ? ' by email' : ' on WhatsApp or by phone'}. Urgent? Message us on WhatsApp and quote the reference.
+          {isEmail(values.contact.trim()) ? ' by email' : ' on WhatsApp or by phone'}. Urgent? Email us and quote the reference.
         </p>
       </div>
     );

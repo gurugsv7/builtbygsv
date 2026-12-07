@@ -51,8 +51,8 @@ test('references are readable and dated', () => {
 });
 
 test('link clicks map to the right conversion events', () => {
-  assert.equal(eventForHref('https://wa.me/917448865095?text=hi'), 'whatsapp_click');
-  assert.equal(eventForHref('tel:+917448865095'), 'call_click');
+  assert.equal(eventForHref('https://wa.me/919000000000?text=hi'), 'whatsapp_click');
+  assert.equal(eventForHref('tel:+919000000000'), 'call_click');
   assert.equal(eventForHref('mailto:admin@builtbygsv.in'), 'email_click');
   assert.equal(eventForHref('https://www.builtbygsv.in/builtbygsv.vcf'), 'contact_saved');
   assert.equal(eventForHref('https://www.builtbygsv.in/start-project?service=web-dev'), 'start_project_click');

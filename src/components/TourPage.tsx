@@ -26,7 +26,6 @@ const SLIDES: Slide[] = [
   { kind: 'contact' },
 ];
 
-const whatsapp = `https://wa.me/${brandEntity.phone.replace(/\D/g, '')}?text=${encodeURIComponent('Hi BuiltbyGSV, we met at DevDay!')}`;
 const PAPER = '#F4F1EA';
 /** The house tokens from the BuiltbyGSV reel covers. */
 const REEL = { paper: '#EFE6D3', paper2: '#E2D6BD', ink: '#1C1714', clay: '#E4572E', teal: '#19B39B' };
@@ -365,9 +364,8 @@ function ContactSlide({ onReplay }: { onReplay: () => void }) {
           <p className="mt-2 font-mono text-[11px] font-bold">builtbygsv.in/devday</p>
         </div>
       </motion.div>
-      <motion.div {...item(0.35)} className="grid grid-cols-3 gap-2.5">
-        <a href={brandEntity.vcard} className="col-span-3 flex items-center justify-center gap-2 rounded-2xl bg-[#F5C748] py-3.5 text-[15px] font-extrabold text-[#131921]"><UserPlus className="h-4 w-4" /> Save our contact</a>
-        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-2xl border border-white/20 py-3 text-sm font-bold"><BrandMark name="whatsapp" /> WhatsApp</a>
+      <motion.div {...item(0.35)} className="grid grid-cols-2 gap-2.5">
+        <a href={brandEntity.vcard} className="col-span-2 flex items-center justify-center gap-2 rounded-2xl bg-[#F5C748] py-3.5 text-[15px] font-extrabold text-[#131921]"><UserPlus className="h-4 w-4" /> Save our contact</a>
         <a href={brandEntity.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-2xl border border-white/20 py-3 text-sm font-bold"><BrandMark name="instagram" /> Reels</a>
         <a href={brandEntity.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-2xl border border-white/20 py-3 text-sm font-bold"><span className="rounded-[3px] bg-white"><BrandMark name="linkedin" /></span> LinkedIn</a>
       </motion.div>

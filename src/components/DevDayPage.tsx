@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check, Play, QrCode, Share2, UserPlus, X } from 'lucide-react';
-import { BrandMark, BrandTile, WhatsappMark, type BrandName } from './BrandIcons';
+import { ArrowRight, ArrowUpRight, Check, Mail, Play, QrCode, Share2, UserPlus, X } from 'lucide-react';
+import { BrandMark, BrandTile, type BrandName } from './BrandIcons';
 import { BrandLogo } from './BrandLogo';
 import { ProjectMarquee } from './visuals/ProjectMarquee';
 import { ConceptCover } from './visuals/ConceptScreens';
@@ -16,7 +16,6 @@ import { caseStudyHref } from '../returnTo';
 import type { Project } from '../types';
 
 const PAGE_URL = `${SITE_URL}${DEVDAY_PAGE.path}`;
-const whatsapp = `https://wa.me/${brandEntity.phone.replace(/\D/g, '')}?text=${encodeURIComponent('Hi BuiltbyGSV, we met at DevDay!')}`;
 const FEATURED = ['mediface-health-record', 's4skillup', 'liveclip-ai', 'kamayuu-card-game'];
 
 const open = (project: Project) => { window.location.href = caseStudyHref(project.id, 'devday'); };
@@ -45,7 +44,6 @@ export function DevDayPage() {
   };
 
   const channels = [
-    { href: whatsapp, label: 'WhatsApp', brand: 'whatsapp' },
     { href: brandEntity.instagram, label: 'Instagram', brand: 'instagram' },
     { href: brandEntity.linkedin, label: 'LinkedIn', brand: 'linkedin' },
     { href: brandEntity.x, label: 'X', brand: 'x' },
@@ -160,7 +158,7 @@ export function DevDayPage() {
             <p className="mt-2 text-sm text-slate-300">Tell us the problem. We’ll shape the right first version together.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="press inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-extrabold text-white"><WhatsappMark className="h-4 w-4 text-[#25D366]" /> Message us</a>
+            <a href={`mailto:${brandEntity.email}`} className="press inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-extrabold text-white"><Mail className="h-4 w-4 text-[#F5C748]" /> Email us</a>
             <a href="/start-project" className="press inline-flex items-center gap-2 rounded-full bg-[#F5C748] px-5 py-3 text-sm font-extrabold text-[#09121F]">Start a Project <ArrowRight className="h-4 w-4" /></a>
           </div>
         </section>
@@ -169,7 +167,7 @@ export function DevDayPage() {
       <motion.nav aria-label="Quick actions" initial={{ y: 100 }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 26, delay: 0.6 }}
         className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 grid grid-cols-[1.6fr_1fr_1fr_1fr] gap-1.5 rounded-[1.4rem] border border-white/10 bg-[#131921]/95 p-1.5 shadow-2xl backdrop-blur-md lg:hidden">
         <a href={brandEntity.vcard} className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#F5C748] py-3 text-xs font-extrabold text-[#131921] active:scale-95"><UserPlus className="h-4 w-4" /> Save contact</a>
-        <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[10px] font-bold text-white active:scale-95"><WhatsappMark className="h-4 w-4 text-[#25D366]" /> Chat</a>
+        <a href={`mailto:${brandEntity.email}`} aria-label="Email" className="flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[10px] font-bold text-white active:scale-95"><Mail className="h-4 w-4 text-[#F5C748]" /> Email</a>
         <button type="button" onClick={() => setShowQr(true)} className="flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[10px] font-bold text-white active:scale-95"><QrCode className="h-4 w-4" /> QR</button>
         <a href="/tour" className="flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[10px] font-bold text-white active:scale-95"><Play className="h-4 w-4" /> Tour</a>
       </motion.nav>
