@@ -240,7 +240,7 @@ staticPageContent['/start-project'] = {
 staticPageContent['/careers'] = {
   eyebrow: 'Careers at BuiltbyGSV',
   heading: 'Build with purpose. Grow through the work.',
-  intro: 'We are hiring Software Engineer, Web Developer, Full Stack Developer and Software Developer Interns for six-month internships at BuiltbyGSV. All roles are remote, open to candidates in India.',
+  intro: 'We are hiring Full Stack Developer and Software Developer Interns for six-month internships at BuiltbyGSV. All roles are remote, open to candidates in India.',
   sections: [
     ...CAREERS.map(role => ({ heading: role.title, paragraphs: [role.description, `Duration: ${role.duration}.`, `Location: ${role.location}.`], bullets: [...role.contributions], links: [{ label: `${role.title}: role details and how to apply`, href: careerPath(role) }] })),
     { heading: 'Apply by email', paragraphs: ['Email admin@builtbygsv.in with the role in the subject, a short introduction, your resume or profile, relevant work and availability. Start date, work arrangement and compensation will be confirmed during application discussions.'] },

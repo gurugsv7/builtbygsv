@@ -10,7 +10,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 urls = [node.text.replace('https://www.builtbygsv.in', '') for node in
         ElementTree.parse('public/sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 screens = {'/start-project': 'project-brief', '/': 'home', '/about': 'company', '/services': 'services', '/projects': 'work',
-           '/careers': 'careers', '/careers/software-engineer-intern': 'software-intern', '/careers/web-developer-intern': 'web-intern', '/website-information': 'website-information', '/process': 'process', '/contact': 'contact', '/services/ai-solutions': 'ai',
+           '/careers': 'careers', '/careers/full-stack-developer-intern': 'full-stack-intern', '/careers/software-developer-intern': 'software-intern', '/website-information': 'website-information', '/process': 'process', '/contact': 'contact', '/services/ai-solutions': 'ai',
            '/projects/s4skillup': 'case-study', '/clinic-website-development-karaikal': 'local'}
 if '--quick' in sys.argv:
     urls = list(screens)
@@ -69,11 +69,11 @@ with sync_playwright() as p:
         assert page.get_by_role('heading', name='Start a Project.').is_visible()
         assert page.get_by_role('dialog').count() == 0
         page.goto(BASE + '/careers', wait_until='networkidle')
-        page.get_by_role('link', name='Software engineering', exact=False).click()
-        page.wait_for_url(BASE + '/careers/software-engineer-intern')
+        page.get_by_role('link', name='Software development', exact=False).click()
+        page.wait_for_url(BASE + '/careers/software-developer-intern')
         application = page.get_by_role('link', name='Apply by email').get_attribute('href')
         assert application.startswith('mailto:admin@builtbygsv.in?subject=')
-        assert 'Software%20Engineer%20Intern' in application
+        assert 'Software%20Developer%20Intern' in application
         assert page.get_by_text('6 months internship', exact=True).is_visible()
         assert page.get_by_role('link', name='admin@builtbygsv.in', exact=True).first.is_visible()
         if width < 1024:

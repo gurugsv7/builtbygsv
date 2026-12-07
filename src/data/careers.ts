@@ -2,36 +2,6 @@ import { brandEntity } from '../seo';
 
 export const CAREERS = [
   {
-    id: 'software-engineer-intern',
-    title: 'Software Engineer Intern',
-    duration: '6 months',
-    location: 'Remote, India',
-    datePosted: '2026-12-07',
-    focus: 'Software engineering',
-    description: 'Contribute to application features, APIs and internal tools, with attention to how the whole system works.',
-    contributions: [
-      'Implement scoped application features and integrations.',
-      'Work through bugs, test important workflows and document technical decisions.',
-      'Use code review feedback to improve clarity and maintainability.',
-    ],
-    interests: 'An interest in programming fundamentals, data flow and debugging. Share a project or code sample that shows how you approach a problem.',
-  },
-  {
-    id: 'web-developer-intern',
-    title: 'Web Developer Intern',
-    duration: '6 months',
-    location: 'Remote, India',
-    datePosted: '2026-12-07',
-    focus: 'Web development',
-    description: 'Contribute to responsive websites and web interfaces where clear design and reliable implementation matter.',
-    contributions: [
-      'Build and refine responsive pages and reusable interface components.',
-      'Check mobile layouts, keyboard interactions and browser behavior.',
-      'Connect interfaces to application data and improve them through review.',
-    ],
-    interests: 'An interest in HTML, CSS, JavaScript and the details of a usable interface. Share a website, repository or example of your work.',
-  },
-  {
     id: 'full-stack-developer-intern',
     title: 'Full Stack Developer Intern',
     duration: '6 months',

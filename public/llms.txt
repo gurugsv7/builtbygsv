@@ -12,8 +12,6 @@ Enterprise: BUILTBYGSV. Udyam: UDYAM-PY-01-0011724. GSTIN: 34EAMPG8995J1ZV.
 - [Business registration and dated website audits](https://www.builtbygsv.in/trust): Official verification routes, project scope and Lighthouse lab reports. Registration is not a government endorsement; lab scores are not search rankings.
 
 ## Careers
-- [Software Engineer Intern](https://www.builtbygsv.in/careers/software-engineer-intern): 6 months internship, Remote, India. Contribute to application features, APIs and internal tools, with attention to how the whole system works. Apply to admin@builtbygsv.in.
-- [Web Developer Intern](https://www.builtbygsv.in/careers/web-developer-intern): 6 months internship, Remote, India. Contribute to responsive websites and web interfaces where clear design and reliable implementation matter. Apply to admin@builtbygsv.in.
 - [Full Stack Developer Intern](https://www.builtbygsv.in/careers/full-stack-developer-intern): 6 months internship, Remote, India. Work across the front end, back end and data layer of web products, from interface details to APIs and deployment. Apply to admin@builtbygsv.in.
 - [Software Developer Intern](https://www.builtbygsv.in/careers/software-developer-intern): 6 months internship, Remote, India. Write, test and ship software for client products and internal tools, with guidance from the engineering team. Apply to admin@builtbygsv.in.
 

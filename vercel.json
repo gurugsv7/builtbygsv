@@ -7,6 +7,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/careers/software-engineer-intern",
+      "destination": "/careers",
+      "permanent": true
+    },
+    {
+      "source": "/careers/web-developer-intern",
+      "destination": "/careers",
+      "permanent": true
+    },
+    {
       "source": "/projects/v2-productions",
       "destination": "/projects",
       "permanent": true
