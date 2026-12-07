@@ -318,6 +318,30 @@ export const createBlogPostSchema = (post: {
   ];
 };
 
+export interface JobPostingInput { id: string; title: string; description: string; contributions: readonly string[]; interests: string; duration: string; datePosted: string; path: string }
+
+/** JobPosting markup for a remote India internship, applied for by email (so directApply is false). */
+export const createJobPostingSchema = (job: JobPostingInput) => {
+  const url = `${SITE_URL}${job.path}`;
+  const html = `<p>${job.description}</p><p><strong>Work you could contribute to:</strong></p><ul>${job.contributions.map(item => `<li>${item}</li>`).join('')}</ul><p><strong>What to bring:</strong> ${job.interests}</p><p>This is a ${job.duration} remote internship open to candidates based in India. Start date and compensation are confirmed during application discussions. Apply by email to ${brandEntity.email}.</p>`;
+  return {
+    '@type': 'JobPosting',
+    '@id': `${url}#job`,
+    title: job.title,
+    description: html,
+    datePosted: job.datePosted,
+    employmentType: 'INTERN',
+    directApply: false,
+    url,
+    identifier: { '@type': 'PropertyValue', name: 'BuiltbyGSV', value: job.id },
+    hiringOrganization: { '@type': 'Organization', name: brandEntity.studioName, sameAs: SITE_URL, '@id': `${SITE_URL}/#organization` },
+    jobLocationType: 'TELECOMMUTE',
+    applicantLocationRequirements: { '@type': 'Country', name: 'India' },
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: 'IN' } },
+    industries: 'Software development',
+  };
+};
+
 export const createContentPageSchema = (page: ContentPage) => {
   const canonicalUrl = `${SITE_URL}${page.path}`;
   return [

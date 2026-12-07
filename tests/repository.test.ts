@@ -37,7 +37,7 @@ test('project routes are unique, canonical, and resolve to their project', () =>
 });
 
 test('confirmed internship roles have routes, six-month terms and the business application address', () => {
-  assert.deepEqual(CAREERS.map(role => role.title), ['Software Engineer Intern', 'Web Developer Intern']);
+  assert.deepEqual(CAREERS.map(role => role.title), ['Software Engineer Intern', 'Web Developer Intern', 'Full Stack Developer Intern', 'Software Developer Intern']);
   assert.equal(brandEntity.email, 'admin@builtbygsv.in');
   for (const role of CAREERS) {
     assert.equal(role.duration, '6 months');

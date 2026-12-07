@@ -13,6 +13,7 @@ import { appRouteMetadata, notFoundMetadata } from '../src/routes.ts';
 import {
   createBlogPostSchema,
   createContentPageSchema,
+  createJobPostingSchema,
   createOrganizationSchema,
   createServiceAreaSchema,
   locationPages,
@@ -239,21 +240,29 @@ staticPageContent['/start-project'] = {
 staticPageContent['/careers'] = {
   eyebrow: 'Careers at BuiltbyGSV',
   heading: 'Build with purpose. Grow through the work.',
-  intro: 'We are hiring Software Engineer Interns and Web Developer Interns for six-month internships at BuiltbyGSV.',
+  intro: 'We are hiring Software Engineer, Web Developer, Full Stack Developer and Software Developer Interns for six-month internships at BuiltbyGSV. All roles are remote, open to candidates in India.',
   sections: [
-    ...CAREERS.map(role => ({ heading: role.title, paragraphs: [role.description, `Duration: ${role.duration}.`], bullets: [...role.contributions, `Role details: ${SITE_URL}${careerPath(role)}`] })),
+    ...CAREERS.map(role => ({ heading: role.title, paragraphs: [role.description, `Duration: ${role.duration}.`, `Location: ${role.location}.`], bullets: [...role.contributions], links: [{ label: `${role.title}: role details and how to apply`, href: careerPath(role) }] })),
     { heading: 'Apply by email', paragraphs: ['Email admin@builtbygsv.in with the role in the subject, a short introduction, your resume or profile, relevant work and availability. Start date, work arrangement and compensation will be confirmed during application discussions.'] },
   ],
 };
 for (const role of CAREERS) {
   staticPageContent[careerPath(role)] = {
-    eyebrow: `Careers · ${role.duration} internship`, heading: role.title, intro: role.description,
+    eyebrow: `Careers · ${role.duration} internship · ${role.location}`, heading: role.title, intro: role.description,
     sections: [
       { heading: 'Work you could contribute to', bullets: [...role.contributions] },
+      { heading: 'More opportunities', links: [{ label: 'All open internships at BuiltbyGSV', href: '/careers' }, ...CAREERS.filter(other => other.id !== role.id).map(other => ({ label: other.title, href: careerPath(other) }))] },
       { heading: 'What to bring', paragraphs: [role.interests] },
-      { heading: 'Apply by email', paragraphs: [`Email admin@builtbygsv.in with ${role.title} in the subject. Include an introduction, your resume or profile, work samples and availability. The internship lasts six months. Start date, work arrangement and compensation will be confirmed during application discussions.`] },
+      { heading: 'Apply by email', paragraphs: [`Email admin@builtbygsv.in with ${role.title} in the subject. Include an introduction, your resume or profile, work samples and availability. The internship lasts six months. The role is remote, open to candidates in India. Start date and compensation will be confirmed during application discussions.`] },
     ],
   };
+}
+staticPageContent['/careers'].schemaNodes = [{
+  '@type': 'ItemList', '@id': `${SITE_URL}/careers#openings`, name: 'Open internships at BuiltbyGSV',
+  itemListElement: CAREERS.map((role, index) => ({ '@type': 'ListItem', position: index + 1, name: role.title, url: `${SITE_URL}${careerPath(role)}` })),
+}];
+for (const role of CAREERS) {
+  staticPageContent[careerPath(role)].schemaNodes = [createJobPostingSchema({ ...role, path: careerPath(role) })];
 }
 staticPageContent['/website-information'] = {
   eyebrow: 'Website information', heading: 'Using this website. Contacting our studio.',
@@ -781,7 +790,9 @@ const sitemapXml = [
     const own =
       blogPosts.find((post) => post.path === page.path)?.updated ??
       (page.path === STUDENT_PAGE.path ? STUDENT_PAGE.updated :
-        page.path === '/trust' ? BUSINESS_REGISTRATION.reviewedDate : undefined);
+        page.path === '/trust' ? BUSINESS_REGISTRATION.reviewedDate :
+        page.path === '/careers' ? CAREERS.map(role => role.datePosted).sort().at(-1) :
+        CAREERS.find(role => careerPath(role) === page.path)?.datePosted);
     const lastmod = own && own > SITE_CONTENT_UPDATED ? own : SITE_CONTENT_UPDATED;
     return [
       '  <url>',
@@ -820,7 +831,7 @@ const llmsTxt = [
   `- [Business registration and dated website audits](${SITE_URL}/trust): Official verification routes, project scope and Lighthouse lab reports. Registration is not a government endorsement; lab scores are not search rankings.`,
   '',
   '## Careers',
-  ...CAREERS.map(role => `- [${role.title}](${SITE_URL}${careerPath(role)}): ${role.duration} internship. ${role.description} Apply to admin@builtbygsv.in.`),
+  ...CAREERS.map(role => `- [${role.title}](${SITE_URL}${careerPath(role)}): ${role.duration} internship, ${role.location}. ${role.description} Apply to admin@builtbygsv.in.`),
   '',
   '## Services',
   ...Object.values(SERVICES).map(

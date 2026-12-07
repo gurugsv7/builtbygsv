@@ -64,9 +64,9 @@ export const isKnownAppPath = (pathname: string) => {
 export const appRouteMetadata: Record<string, { title: string; description: string }> = {
   '/trust': TRUST_PAGE,
   '/start-project': { title: 'Start a Project | Client Brief | BuiltbyGSV', description: 'Tell BuiltbyGSV about your goals, users, project requirements, budget and timeline. Create, review and share a complete project brief with our studio.' },
-  '/careers': { title: 'Careers | Six-Month Engineering Internships | BuiltbyGSV', description: 'Apply for Software Engineer Intern and Web Developer Intern roles at BuiltbyGSV. Both internships run for six months. Explore the roles and apply by email.' },
+  '/careers': { title: 'Careers | Six-Month Engineering Internships | BuiltbyGSV', description: 'Apply for Full Stack Developer Intern and Software Developer Intern roles (remote, India), plus Software Engineer and Web Developer Intern roles at BuiltbyGSV. All internships run for six months. Explore the roles and apply by email.' },
   '/website-information': { title: 'Website Information & Enquiries | BuiltbyGSV', description: 'How BuiltbyGSV project enquiries, career applications and external links work, plus contact information for website and accessibility questions.' },
-  ...Object.fromEntries(CAREERS.map(role => [careerPath(role), { title: `${role.title} | 6-Month Internship | BuiltbyGSV`, description: `${role.description} A six-month BuiltbyGSV internship; apply by email.` }])),
+  ...Object.fromEntries(CAREERS.map(role => [careerPath(role), { title: `${role.title} | 6-Month Internship | BuiltbyGSV`, description: `${role.description} A six-month BuiltbyGSV internship (${role.location}); apply by email.` }])),
   '/': {
     title: 'BuiltbyGSV | Product & AI Engineering Studio',
     description:
