@@ -123,20 +123,6 @@
     <image:image><image:loc>https://www.builtbygsv.in/og/projects/s4skillup.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.builtbygsv.in/projects/kamayuu-card-game</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://www.builtbygsv.in/og/projects/kamayuu-card-game.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://www.builtbygsv.in/projects/striatum-4-symposium-platform</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://www.builtbygsv.in/og/projects/striatum-4-symposium-platform.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://www.builtbygsv.in/projects/liveclip-ai</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -163,6 +149,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://www.builtbygsv.in/og/projects/tablereturn-restaurant-rewards.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.builtbygsv.in/projects/kamayuu-card-game</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.builtbygsv.in/og/projects/kamayuu-card-game.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.builtbygsv.in/projects/striatum-4-symposium-platform</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.builtbygsv.in/og/projects/striatum-4-symposium-platform.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.builtbygsv.in/projects/tempo-word-game</loc>

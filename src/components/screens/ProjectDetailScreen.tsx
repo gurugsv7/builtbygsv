@@ -192,7 +192,7 @@ export const ProjectDetailScreen = ({
         <div className="mx-auto grid max-w-[1400px] gap-8 px-5 py-12 lg:grid-cols-[1fr_1.15fr] lg:px-12 lg:py-16">
           <div>
             <p className={`font-mono text-xs font-bold uppercase tracking-[0.16em] ${accent}`}>The Challenge</p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl [text-wrap:balance]">
               {detail?.storyHeadline ?? 'From problem to a focused product.'}
             </h2>
             <div className="mt-6 space-y-5 text-sm font-medium leading-7 text-slate-600 sm:text-base">
