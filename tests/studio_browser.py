@@ -68,14 +68,14 @@ with sync_playwright() as p:
         page.wait_for_url(BASE + '/start-project')
         assert page.get_by_role('heading', name='Start a Project.').is_visible()
         assert page.get_by_role('dialog').count() == 0
-        page.goto(BASE + '/careers', wait_until='networkidle')
-        page.get_by_role('link', name='Software development', exact=False).click()
-        page.wait_for_url(BASE + '/careers/software-developer-intern')
-        application = page.get_by_role('link', name='Apply by email').get_attribute('href')
-        assert application.startswith('mailto:admin@builtbygsv.in?subject=')
-        assert 'Software%20Developer%20Intern' in application
-        assert page.get_by_text('6 months internship', exact=True).is_visible()
-        assert page.get_by_role('link', name='admin@builtbygsv.in', exact=True).first.is_visible()
+        for route in ['/careers', '/careers/full-stack-developer-intern', '/careers/software-developer-intern']:
+            page.goto(BASE + route, wait_until='networkidle')
+            careers = page.locator('main:visible')
+            assert careers.get_by_role('heading', name='Applications are closed', exact=True).is_visible()
+            assert careers.get_by_text('Please do not email applications', exact=False).is_visible()
+            assert careers.locator('a[href^="mailto:"], a[href^="/careers/"]').count() == 0
+            assert careers.get_by_role('link', name='Explore our work').get_attribute('href') == '/projects'
+            assert careers.get_by_role('link', name='About us').get_attribute('href') == '/about'
         if width < 1024:
             page.get_by_role('navigation', name='Primary navigation').get_by_role('link', name='Contact', exact=True).click()
             page.wait_for_url(BASE + '/contact')
