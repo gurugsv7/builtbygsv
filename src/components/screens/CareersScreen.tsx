@@ -9,15 +9,9 @@ export function CareersScreen() {
   if (role && !isOpenCareer(role)) return <ClosedCareersScreen />;
   const activeRoles = role ? OPEN_CAREERS.filter(item => item.id === role.id) : OPEN_CAREERS;
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 pb-12 pt-2 text-[#131921] sm:px-8 lg:px-10 lg:pb-16 lg:pt-5">
+    <main className="mx-auto w-full max-w-6xl px-5 pb-24 pt-3 text-[#131921] sm:px-8 lg:px-10 lg:pb-16 lg:pt-5">
       <a href={role ? '/careers' : '/'} className="inline-flex items-center gap-2 py-2 text-sm font-bold text-slate-600 hover:text-teal-800"><ArrowLeft aria-hidden className="h-4 w-4" />{role ? 'All internships' : 'Home'}</a>
-      <section className="pb-4 pt-3 lg:hidden" aria-label="Internship overview">
-        <p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-teal-800">Careers at BuiltbyGSV</p>
-        <h1 className="mt-2 text-[clamp(1.75rem,7vw,2.4rem)] font-extrabold leading-[1.08] tracking-tight">{role ? role.title : <>Explore our <span className="font-serif font-normal italic text-[#087864]">internships.</span></>}</h1>
-        {role && <p className="mt-2 text-sm leading-5 text-slate-600">{role.description}</p>}
-        <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold"><span className="rounded-full bg-[#F5C748] px-3 py-1.5 font-extrabold">Unpaid internship</span><span className="text-slate-700">3 months · Remote, India</span></p><p className="mt-2 text-xs font-bold text-slate-700">9 am–6 pm IST</p>
-        {role && <a href={careerEmail(role)} className="press mt-3 inline-flex w-full justify-center rounded-full bg-[#09121F] px-5 py-3 text-sm font-bold text-white">Apply by email</a>}
-      </section>
+      <MobileCareers role={role} />
       <section className="hidden gap-8 py-10 lg:grid lg:grid-cols-[1fr_.9fr] lg:items-center lg:py-10">
         <RevealGroup>
           <RevealItem as="p" className="text-xs font-extrabold uppercase tracking-[.18em] text-teal-800">Careers at BuiltbyGSV</RevealItem>
@@ -28,7 +22,7 @@ export function CareersScreen() {
         </RevealGroup>
         <Reveal delay={.12}>{role ? <DeskArtwork design={role.id.startsWith('ui')} /> : <OpenWorkbench />}</Reveal>
       </section>
-      <section aria-label={role ? "Internship details" : "Available internships"} className="border-t border-[#131921]">
+      <section aria-label={role ? "Internship details" : "Available internships"} className="hidden border-t border-[#131921] lg:block">
         <div className={role ? 'grid' : 'grid divide-y divide-[#131921] lg:grid-cols-2 lg:divide-x lg:divide-y-0'}>
           {activeRoles.map((item, index) => (
             <article key={item.id} className="py-3.5 sm:p-6 lg:p-8">
@@ -38,18 +32,91 @@ export function CareersScreen() {
                 <p className="mt-2 hidden text-sm leading-7 text-slate-700 lg:block">{item.description}</p>
                 <p className="mt-2 text-[11px] font-extrabold text-[#087864] lg:mt-3 lg:text-xs">3 months · Remote · Unpaid · 9 am–6 pm IST</p>
               </>}
-              {role ? <div className="space-y-3 lg:space-y-5"><h3 className="text-lg font-extrabold">What you could explore</h3><ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 lg:space-y-2 lg:leading-7">{item.contributions.map(x=><li key={x}>{x}</li>)}</ul><h3 className="text-lg font-extrabold">What to bring</h3><p className="text-sm leading-7">{item.interests}</p><a href={careerEmail(item)} className="press inline-flex rounded-full bg-[#09121F] px-6 py-3 text-sm font-bold text-white">Apply by email</a></div> : <a className="press mt-2.5 inline-flex rounded-full border-2 lg:mt-6 border-[#131921] bg-white px-5 py-2.5 text-sm font-extrabold hover:bg-[#F5C748] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-teal-700" href={careerPath(item)}>Explore {index===0 ? 'design' : 'development'} internship</a>}
+              {role ? <div className="space-y-3 lg:space-y-5"><h3 className="text-lg font-extrabold">What you could explore</h3><ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 lg:space-y-2 lg:leading-7">{item.contributions.map(x=><li key={x}>{x}</li>)}</ul><h3 className="text-lg font-extrabold">What to bring</h3><p className="text-sm leading-7">{item.interests}</p></div> : <a className="press mt-2.5 inline-flex rounded-full border-2 lg:mt-6 border-[#131921] bg-white px-5 py-2.5 text-sm font-extrabold hover:bg-[#F5C748] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-teal-700" href={careerPath(item)}>Explore {index===0 ? 'design' : 'development'} internship</a>}
             </article>
           ))}
         </div>
       </section>
-      <Reveal as="section" className="mt-8 border-t border-slate-300 pt-6 lg:mt-14 lg:pt-10">
+      <Reveal as="section" className="hidden border-t border-slate-300 lg:mt-14 lg:block lg:pt-10">
         <h2 className="text-2xl font-extrabold">Learning focus</h2>
         <ol className="mt-6 grid gap-5 sm:grid-cols-3">{learningJourney.map(([title,copy],index)=><li key={title} className="border-t-4 border-[#087864] pt-4"><span className="font-mono text-xs font-bold text-teal-800">0{index+1}</span><h3 className="mt-2 font-serif text-2xl italic">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{copy}</p></li>)}</ol>
         <p className="mt-8 max-w-2xl text-sm leading-7 text-slate-600">These are unpaid learning internships, not paid positions. Working hours are 9 am–6 pm IST. Start date, working days and breaks are discussed during the application process. Please apply only for an open role using the role-specific email link.</p>
       </Reveal>
     </main>
   );
+}
+
+const mobileSummaries = {
+  'ui-ux-design-intern-unpaid': 'Sketch, prototype and refine digital interfaces.',
+  'software-development-intern-unpaid': 'Practice coding, debugging and testing software.',
+} as const;
+
+function MobileCareers({role}: {role: ReturnType<typeof getCareerFromPath>}) {
+  const terms = <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-2xl border border-[#BBDCD2] bg-[#EAF3EE] p-3 text-[12px] leading-4 text-[#131921]">
+    <div><dt className="text-[11px] font-medium text-slate-600">Duration</dt><dd className="mt-0.5 font-extrabold">3 months</dd></div>
+    <div><dt className="text-[11px] font-medium text-slate-600">Compensation</dt><dd className="mt-0.5 font-extrabold">Unpaid internship</dd></div>
+    <div><dt className="text-[11px] font-medium text-slate-600">Location</dt><dd className="mt-0.5 font-extrabold">Remote, India</dd></div>
+    <div><dt className="text-[11px] font-medium text-slate-600">Working hours</dt><dd className="mt-0.5 font-extrabold">9 am–6 pm IST</dd></div>
+  </dl>;
+  if (role && isOpenCareer(role)) return (
+    <div className="lg:hidden">
+      <section className="pt-6" aria-label="Internship overview">
+        <div className="grid grid-cols-[minmax(0,1fr)_72px] items-end gap-2.5">
+          <h1 className="text-[clamp(1.95rem,8.3vw,2.7rem)] font-extrabold leading-[1.06] tracking-[-.035em]">{role.title}</h1>
+          <RoleAccent design={role.id.startsWith('ui')} />
+        </div>
+        <p className="mt-3 text-sm leading-6 text-slate-600">{role.description}</p>
+        {terms}
+        <a href={careerEmail(role)} className="press mt-4 flex w-full justify-center rounded-xl bg-[#09121F] px-5 py-3.5 text-sm font-extrabold text-white focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Apply by email</a>
+        <p className="mt-2.5 text-center text-[11px] leading-4 text-slate-600">Applications go directly to hr@builtbygsv.in</p>
+      </section>
+      <section className="mt-7 border-t border-slate-300 pt-5" aria-label="Internship details">
+        <h2 className="text-xl font-extrabold tracking-tight">What you could explore</h2>
+        <ul className="mt-3 border-l-2 border-[#BBDCD2] pl-4 text-sm leading-6 text-slate-700">{role.contributions.map(x=><li key={x} className="relative py-1.5 before:absolute before:-left-[21px] before:top-3.5 before:h-2 before:w-2 before:rounded-full before:bg-[#087864]">{x}</li>)}</ul>
+        <div className="mt-6 rounded-2xl border border-[#E7CE83] bg-[#FFF9E2] px-4 py-4"><h2 className="text-lg font-extrabold tracking-tight">What to bring</h2><p className="mt-2 text-sm leading-6 text-slate-700">{role.interests}</p></div>
+        <p className="mt-5 text-xs leading-5 text-slate-600">Start date, working days and breaks are discussed during the application process. These are unpaid learning internships, not paid positions.</p>
+      </section>
+    </div>
+  );
+  return (
+    <div className="lg:hidden">
+      <section className="pt-5" aria-label="Internship overview">
+        <h1 className="text-[clamp(2rem,8.8vw,2.75rem)] font-extrabold leading-[1.02] tracking-[-.045em]">Explore our<br/><span className="font-serif font-normal italic text-[#087864]">internships.</span></h1>
+        <p className="mt-2 text-xs leading-5 text-slate-600">Two openings at BuiltbyGSV.</p>
+        {terms}
+      </section>
+      <section aria-label="Available internships" className="mt-4 space-y-2.5">
+        {OPEN_CAREERS.map(item => {
+          const design = item.id.startsWith('ui');
+          return <a key={item.id} href={careerPath(item)} className={`group block rounded-2xl border p-3 text-[#131921] transition-colors focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${design ? 'border-[#E7CE83] bg-[#FFF9E2] hover:bg-[#FFF0BA]' : 'border-[#9DCBBD] bg-[#DDF1E9] hover:bg-[#C7E8DF]'}`}>
+            <div className="grid grid-cols-[minmax(0,1fr)_65px] items-center gap-2">
+              <div><h2 className="text-lg font-extrabold leading-[1.15] tracking-tight">{item.title}</h2><p className="mt-1 text-xs leading-[1.4] text-slate-700">{mobileSummaries[item.id]}</p></div>
+              <RoleAccent design={design}/>
+            </div>
+            <span className="mt-1.5 inline-flex border-b-2 border-[#087864] pb-0.5 text-xs font-extrabold text-[#087864]">View role &amp; apply</span>
+          </a>;
+        })}
+      </section>
+      <section className="mt-7 border-t border-slate-300 pt-5">
+        <h2 className="text-lg font-extrabold tracking-tight">Learning focus</h2>
+        <ol className="mt-3 divide-y divide-[#C9DBD5] rounded-xl bg-[#EAF3EE] px-3">{learningJourney.map(([title,copy],index)=><li key={title} className="grid grid-cols-[24px_minmax(0,1fr)] items-start gap-2 py-2.5"><span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-full bg-[#087864] text-[10px] font-bold text-white">{index+1}</span><div><h3 className="text-sm font-extrabold">{title}</h3><p className="mt-0.5 text-xs leading-5 text-slate-600">{copy}</p></div></li>)}</ol>
+      </section>
+    </div>
+  );
+}
+
+function RoleAccent({design}: {design:boolean}) {
+  return <svg aria-hidden viewBox="0 0 100 100" className="block h-auto w-full" fill="none" stroke="#131921" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+    {design ? <>
+      <rect x="10" y="17" width="65" height="65" rx="7" fill="#F5C748" transform="rotate(-7 43 49)"/>
+      <rect x="14" y="13" width="65" height="66" rx="6" fill="white"/><path d="M14 24h65"/>
+      <rect x="21" y="31" width="23" height="36" rx="3" fill="#B4E4D8"/><rect x="51" y="31" width="21" height="12" rx="2" fill="#F5C748"/><path d="M51 51h20m-20 7h15m-15 7h20"/>
+      <rect x="58" y="44" width="31" height="45" rx="6" fill="#09121F"/><rect x="62" y="49" width="23" height="30" rx="3" fill="white"/><rect x="65" y="53" width="17" height="9" rx="2" fill="#B4E4D8"/><path d="M65 68h16m-16 5h12" strokeWidth="1.5"/><path d="M69 84h8" stroke="white"/>
+    </> : <>
+      <rect x="8" y="20" width="75" height="59" rx="8" fill="#B4E4D8" transform="rotate(-6 45 49)"/><rect x="10" y="15" width="74" height="62" rx="7" fill="#09121F"/><path d="M10 27h74" stroke="#B4E4D8"/><circle cx="19" cy="21" r="2" fill="#F5C748" stroke="none"/><circle cx="26" cy="21" r="2" fill="#12B895" stroke="none"/><path d="M22 38h10m6 0h28M22 46h38m-28 8h28m-28 8h20m-30 7h12" stroke="#B4E4D8"/><path d="M23 46h9m6 16h12" stroke="#F5C748"/>
+      <rect x="59" y="53" width="33" height="34" rx="6" fill="white"/><path d="M66 64l3 3 5-6m-8 14 3 3 5-6" stroke="#087864" strokeWidth="2.8"/><path d="M79 65h6m-6 11h6" strokeWidth="1.7"/>
+    </>}
+  </svg>;
 }
 
 function OpenWorkbench() {
