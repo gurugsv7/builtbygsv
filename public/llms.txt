@@ -12,8 +12,8 @@ Enterprise: BUILTBYGSV. Udyam: UDYAM-PY-01-0011724. GSTIN: 34EAMPG8995J1ZV.
 - [Business registration and dated website audits](https://www.builtbygsv.in/trust): Official verification routes, project scope and Lighthouse lab reports. Registration is not a government endorsement; lab scores are not search rankings.
 
 ## Careers
-- [UI/UX Design Intern](https://www.builtbygsv.in/careers/ui-ux-design-intern-unpaid): 6 months, remote India, unpaid, hours 9 am–6 pm IST. Apply to hr@builtbygsv.in.
-- [Software Development Intern](https://www.builtbygsv.in/careers/software-development-intern-unpaid): 6 months, remote India, unpaid, hours 9 am–6 pm IST. Apply to hr@builtbygsv.in.
+- [UI/UX Design Intern](https://www.builtbygsv.in/careers/ui-ux-design-intern-unpaid): 3 months, remote India, unpaid, hours 9 am–6 pm IST. Apply to hr@builtbygsv.in.
+- [Software Development Intern](https://www.builtbygsv.in/careers/software-development-intern-unpaid): 3 months, remote India, unpaid, hours 9 am–6 pm IST. Apply to hr@builtbygsv.in.
 
 ## Services
 - [Product Engineering](https://www.builtbygsv.in/services/web-development): We design and engineer websites, web applications and customer-facing platforms around the people using them.

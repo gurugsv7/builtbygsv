@@ -64,9 +64,9 @@ export const isKnownAppPath = (pathname: string) => {
 export const appRouteMetadata: Record<string, { title: string; description: string }> = {
   '/trust': TRUST_PAGE,
   '/start-project': { title: 'Start a Project | Client Brief | BuiltbyGSV', description: 'Tell BuiltbyGSV about your goals, users, project requirements, budget and timeline. Create, review and share a complete project brief with our studio.' },
-  '/careers': { title: 'Careers | Unpaid Design & Development Internships | BuiltbyGSV', description: 'Explore six-month remote unpaid UI/UX design and software development internships at BuiltbyGSV.' },
+  '/careers': { title: 'Careers | Unpaid Design & Development Internships | BuiltbyGSV', description: 'Explore three-month remote unpaid UI/UX design and software development internships at BuiltbyGSV.' },
   '/website-information': { title: 'Website Information & Enquiries | BuiltbyGSV', description: 'How BuiltbyGSV project enquiries, career applications and external links work, plus contact information for website and accessibility questions.' },
-  ...Object.fromEntries(CAREERS.map(role => [careerPath(role), { title: `${role.title} | ${isOpenCareer(role) ? "Unpaid Internship" : "Applications Closed"} | BuiltbyGSV`, description: isOpenCareer(role) ? `${role.description} Six months, remote India, unpaid.` : `Applications for the ${role.title} position at BuiltbyGSV are closed.` }])),
+  ...Object.fromEntries(CAREERS.map(role => [careerPath(role), { title: `${role.title} | ${isOpenCareer(role) ? "Unpaid Internship" : "Applications Closed"} | BuiltbyGSV`, description: isOpenCareer(role) ? `${role.description} Three months, remote India, unpaid.` : `Applications for the ${role.title} position at BuiltbyGSV are closed.` }])),
   '/': {
     title: 'BuiltbyGSV | Product & AI Engineering Studio',
     description:

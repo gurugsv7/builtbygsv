@@ -35,7 +35,7 @@ export const OPEN_CAREERS = [
   {
     id: 'ui-ux-design-intern-unpaid',
     title: 'UI/UX Design Intern',
-    duration: '6 months',
+    duration: '3 months',
     location: 'Remote, India',
     datePosted: '2026-12-22',
     focus: 'UI/UX design',
@@ -46,7 +46,7 @@ export const OPEN_CAREERS = [
   {
     id: 'software-development-intern-unpaid',
     title: 'Software Development Intern',
-    duration: '6 months',
+    duration: '3 months',
     location: 'Remote, India',
     datePosted: '2026-12-22',
     focus: 'Software development',
@@ -70,7 +70,7 @@ export const careerPath = (role: Career) => `/careers/${role.id}`;
 export const getCareerFromPath = (path: string) => CAREERS.find(role => careerPath(role) === path.replace(/\/$/, ''));
 export const careerEmail = (role: Career) => {
   const subject = `Application: ${role.title} — ${role.duration}`;
-  const body = `Hello BuiltbyGSV,\n\nI would like to apply for the ${role.title} internship (${role.duration}, remote, unpaid).\n\nName:\nAvailability to start:\nLocation / time zone:\nResume or profile link:\nWork samples or GitHub:\n\nA little about my interests and relevant work:\n`;
+  const body = `Hello BuiltbyGSV,\n\nI would like to apply for the ${role.title} internship (${role.duration}, remote, unpaid, 9 am–6 pm IST).\n\nName:\nAvailability to start:\nLocation / time zone:\nResume or profile link:\nWork samples or GitHub:\n\nA little about my interests and relevant work:\n`;
   return `mailto:${APPLICATION_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 

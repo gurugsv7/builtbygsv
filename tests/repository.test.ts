@@ -36,11 +36,11 @@ test('project routes are unique, canonical, and resolve to their project', () =>
   }
 });
 
-test('confirmed internship roles have routes, six-month terms and the business application address', () => {
+test('confirmed internship roles have routes, active three-month terms and the business application address', () => {
   assert.deepEqual(OPEN_CAREERS.map(role => role.title), ['UI/UX Design Intern', 'Software Development Intern']);
   assert.equal(brandEntity.email, 'admin@builtbygsv.in');
   for (const role of CAREERS) {
-    assert.equal(role.duration, '6 months');
+    assert.equal(role.duration, OPEN_CAREERS.some(open => open.id === role.id) ? '3 months' : '6 months');
     assert.equal(getScreenFromPath(careerPath(role)), 'careers');
     assert.equal(getCareerFromPath(`${careerPath(role)}/`), role);
     assert.ok(getAppRouteMetadata(careerPath(role)).title.includes(role.title));

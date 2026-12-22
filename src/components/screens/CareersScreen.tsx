@@ -15,15 +15,15 @@ export function CareersScreen() {
         <p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-teal-800">Careers at BuiltbyGSV</p>
         <h1 className="mt-2 text-[clamp(1.75rem,7vw,2.4rem)] font-extrabold leading-[1.08] tracking-tight">{role ? role.title : <>Explore our <span className="font-serif font-normal italic text-[#087864]">internships.</span></>}</h1>
         {role && <p className="mt-2 text-sm leading-5 text-slate-600">{role.description}</p>}
-        <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold"><span className="rounded-full bg-[#F5C748] px-3 py-1.5 font-extrabold">Unpaid internship</span><span className="text-slate-700">6 months · Remote, India</span></p><p className="mt-2 text-xs font-bold text-slate-700">9 am–6 pm IST</p>
+        <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold"><span className="rounded-full bg-[#F5C748] px-3 py-1.5 font-extrabold">Unpaid internship</span><span className="text-slate-700">3 months · Remote, India</span></p><p className="mt-2 text-xs font-bold text-slate-700">9 am–6 pm IST</p>
         {role && <a href={careerEmail(role)} className="press mt-3 inline-flex w-full justify-center rounded-full bg-[#09121F] px-5 py-3 text-sm font-bold text-white">Apply by email</a>}
       </section>
       <section className="hidden gap-8 py-10 lg:grid lg:grid-cols-[1fr_.9fr] lg:items-center lg:py-10">
         <RevealGroup>
           <RevealItem as="p" className="text-xs font-extrabold uppercase tracking-[.18em] text-teal-800">Careers at BuiltbyGSV</RevealItem>
           <RevealItem><h1 className="mt-4 text-[clamp(2.5rem,8vw,4.6rem)] font-extrabold leading-[1.03] tracking-tight">{role ? role.title : <>Explore our<br/><span className="font-serif font-normal italic text-[#087864]">internships.</span></>}</h1></RevealItem>
-          <RevealItem as="p" className="mt-6 max-w-lg text-base leading-7 text-slate-600">{role ? role.description : 'Two six-month internships in UI/UX design and software development, open to applicants in India.'}</RevealItem>
-          <RevealItem className="mt-6 flex flex-wrap gap-2"><span className="rounded-full bg-[#F5C748] px-4 py-2 text-xs font-extrabold">Unpaid internship</span><span className="rounded-full border border-slate-300 px-4 py-2 text-xs font-bold">6 months · Remote, India</span><span className="rounded-full border border-slate-300 px-4 py-2 text-xs font-bold">9 am–6 pm IST</span></RevealItem>
+          <RevealItem as="p" className="mt-6 max-w-lg text-base leading-7 text-slate-600">{role ? role.description : 'Two three-month internships in UI/UX design and software development, open to applicants in India.'}</RevealItem>
+          <RevealItem className="mt-6 flex flex-wrap gap-2"><span className="rounded-full bg-[#F5C748] px-4 py-2 text-xs font-extrabold">Unpaid internship</span><span className="rounded-full border border-slate-300 px-4 py-2 text-xs font-bold">3 months · Remote, India</span><span className="rounded-full border border-slate-300 px-4 py-2 text-xs font-bold">9 am–6 pm IST</span></RevealItem>
           {role && <RevealItem className="mt-7"><a href={careerEmail(role)} className="press inline-flex rounded-full bg-[#09121F] px-6 py-3 text-sm font-bold text-white">Apply by email</a></RevealItem>}
         </RevealGroup>
         <Reveal delay={.12}>{role ? <DeskArtwork design={role.id.startsWith('ui')} /> : <OpenWorkbench />}</Reveal>
@@ -36,7 +36,7 @@ export function CareersScreen() {
                 <h2 className="text-lg font-extrabold leading-tight lg:text-2xl">{item.title}</h2>
                 <div className="hidden lg:block"><DeskArtwork design={item.id.startsWith('ui')} /></div>
                 <p className="mt-2 hidden text-sm leading-7 text-slate-700 lg:block">{item.description}</p>
-                <p className="mt-2 text-[11px] font-extrabold text-[#087864] lg:mt-3 lg:text-xs">6 months · Remote · Unpaid · 9 am–6 pm IST</p>
+                <p className="mt-2 text-[11px] font-extrabold text-[#087864] lg:mt-3 lg:text-xs">3 months · Remote · Unpaid · 9 am–6 pm IST</p>
               </>}
               {role ? <div className="space-y-3 lg:space-y-5"><h3 className="text-lg font-extrabold">What you could explore</h3><ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 lg:space-y-2 lg:leading-7">{item.contributions.map(x=><li key={x}>{x}</li>)}</ul><h3 className="text-lg font-extrabold">What to bring</h3><p className="text-sm leading-7">{item.interests}</p><a href={careerEmail(item)} className="press inline-flex rounded-full bg-[#09121F] px-6 py-3 text-sm font-bold text-white">Apply by email</a></div> : <a className="press mt-2.5 inline-flex rounded-full border-2 lg:mt-6 border-[#131921] bg-white px-5 py-2.5 text-sm font-extrabold hover:bg-[#F5C748] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-teal-700" href={careerPath(item)}>Explore {index===0 ? 'design' : 'development'} internship</a>}
             </article>

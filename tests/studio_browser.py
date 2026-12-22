@@ -80,6 +80,7 @@ with sync_playwright() as p:
         careers = page.locator('main:visible')
         assert careers.get_by_role('heading', name='Explore our internships.').is_visible()
         assert careers.get_by_text('Unpaid internship', exact=True).filter(visible=True).is_visible()
+        assert careers.get_by_text('3 months · Remote, India', exact=True).filter(visible=True).is_visible()
         for role_slug, role_name in [('ui-ux-design-intern-unpaid', 'UI/UX Design Intern'), ('software-development-intern-unpaid', 'Software Development Intern')]:
             page.goto(BASE + '/careers/' + role_slug, wait_until='networkidle')
             assert careers.get_by_role('heading', name=role_name, exact=True, level=1).is_visible()
