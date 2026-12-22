@@ -66,7 +66,7 @@ export const appRouteMetadata: Record<string, { title: string; description: stri
   '/start-project': { title: 'Start a Project | Client Brief | BuiltbyGSV', description: 'Tell BuiltbyGSV about your goals, users, project requirements, budget and timeline. Create, review and share a complete project brief with our studio.' },
   '/careers': { title: 'Careers | Applications Closed | BuiltbyGSV', description: 'BuiltbyGSV has no open positions. Please check this page for future opportunities.' },
   '/website-information': { title: 'Website Information & Enquiries | BuiltbyGSV', description: 'How BuiltbyGSV project enquiries, career applications and external links work, plus contact information for website and accessibility questions.' },
-  ...Object.fromEntries(CAREERS.map(role => [careerPath(role), { title: `${role.title} | Applications Closed | BuiltbyGSV`, description: "Applications for this internship are closed." }])),
+  ...Object.fromEntries(CAREERS.map(role => [careerPath(role), { title: `${role.title} | Applications Closed | BuiltbyGSV`, description: `Applications for the ${role.title} position at BuiltbyGSV are closed.` }])),
   '/': {
     title: 'BuiltbyGSV | Product & AI Engineering Studio',
     description:

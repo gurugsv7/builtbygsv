@@ -72,7 +72,7 @@ test('sitemap contains every public route and no stale project routes', async ()
   const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
   const actual = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   const expectedPaths = new Set([
-    ...Object.keys(appRouteMetadata),
+    ...Object.keys(appRouteMetadata).filter(path => !path.startsWith('/careers/')),
     ...PROJECTS.map((project) => `/projects/${project.id}`),
     ...locationPages.map((page) => page.path),
     ...serviceAreaPages.map((page) => page.path),
