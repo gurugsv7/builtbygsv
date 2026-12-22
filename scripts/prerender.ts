@@ -246,19 +246,19 @@ for (const path of ARCHIVED_CAREERS.map(careerPath)) {
   };
 }
 staticPageContent['/careers'] = {
-  eyebrow: 'BuiltbyGSV / Learning studio', heading: 'Two ways to build with us.',
+  eyebrow: 'Careers at BuiltbyGSV', heading: 'Explore our internships.',
   intro: 'Explore two six-month remote unpaid internships in India.',
-  sections: OPEN_CAREERS.map(role => ({ heading: role.title, paragraphs: [role.description, '6 months · Remote, India · Unpaid'], links: [{ label: `Explore ${role.title}`, href: careerPath(role) }] })),
+  sections: OPEN_CAREERS.map(role => ({ heading: role.title, paragraphs: [role.description, '6 months · Remote, India · Unpaid · 9 am–6 pm IST'], links: [{ label: `Explore ${role.title}`, href: careerPath(role) }] })),
 };
 for (const role of OPEN_CAREERS) {
   staticPageContent[careerPath(role)] = {
-    eyebrow: '6 months · Remote, India · Unpaid internship', heading: role.title, intro: role.description,
+    eyebrow: '6 months · Remote, India · Unpaid · 9 am–6 pm IST internship', heading: role.title, intro: role.description,
     schemaNodes: [createJobPostingSchema({ ...role, path: careerPath(role), applicationEmail: APPLICATION_EMAIL, unpaid: true })],
     sections: [
       { heading: 'What you could explore', bullets: [...role.contributions] },
       { heading: 'What to bring', paragraphs: [role.interests] },
       { heading: 'Learning journey', paragraphs: learningJourney.map(([title, copy]) => `${title}: ${copy}`) },
-      { heading: 'Apply by email', paragraphs: [`This is a six-month remote unpaid learning internship. Apply to ${APPLICATION_EMAIL}. Start date and expectations are discussed during the application process.`], links: [{ label: 'All internships', href: '/careers' }, { label: 'Apply by email', href: careerEmail(role) }] },
+      { heading: 'Apply by email', paragraphs: [`This is a six-month remote unpaid learning internship. Apply to ${APPLICATION_EMAIL}. Working hours are 9 am–6 pm IST. Start date, working days and breaks are discussed during the application process.`], links: [{ label: 'All internships', href: '/careers' }, { label: 'Apply by email', href: careerEmail(role) }] },
     ],
   };
 }
@@ -831,7 +831,7 @@ const llmsTxt = [
   `- [Business registration and dated website audits](${SITE_URL}/trust): Official verification routes, project scope and Lighthouse lab reports. Registration is not a government endorsement; lab scores are not search rankings.`,
   '',
   '## Careers',
-  ...OPEN_CAREERS.map(role => `- [${role.title}](${SITE_URL}${careerPath(role)}): 6 months, Remote India, unpaid. Apply to ${APPLICATION_EMAIL}.`),
+  ...OPEN_CAREERS.map(role => `- [${role.title}](${SITE_URL}${careerPath(role)}): 6 months, Remote India, unpaid, hours 9 am–6 pm IST. Apply to ${APPLICATION_EMAIL}.`),
   '',
   '## Services',
   ...Object.values(SERVICES).map(

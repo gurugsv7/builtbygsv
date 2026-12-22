@@ -12,40 +12,41 @@ export function CareersScreen() {
     <main className="mx-auto w-full max-w-6xl px-4 pb-12 pt-2 text-[#131921] sm:px-8 lg:px-10 lg:pb-16 lg:pt-5">
       <a href={role ? '/careers' : '/'} className="inline-flex items-center gap-2 py-2 text-sm font-bold text-slate-600 hover:text-teal-800"><ArrowLeft aria-hidden className="h-4 w-4" />{role ? 'All internships' : 'Home'}</a>
       <section className="pb-4 pt-3 lg:hidden" aria-label="Internship overview">
-        <p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-teal-800">BuiltbyGSV / Learning studio</p>
-        <h1 className="mt-2 text-[clamp(1.75rem,7vw,2.4rem)] font-extrabold leading-[1.08] tracking-tight">{role ? role.title : <>Two ways to <span className="font-serif font-normal italic text-[#087864]">build with us.</span></>}</h1>
+        <p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-teal-800">Careers at BuiltbyGSV</p>
+        <h1 className="mt-2 text-[clamp(1.75rem,7vw,2.4rem)] font-extrabold leading-[1.08] tracking-tight">{role ? role.title : <>Explore our <span className="font-serif font-normal italic text-[#087864]">internships.</span></>}</h1>
         {role && <p className="mt-2 text-sm leading-5 text-slate-600">{role.description}</p>}
-        <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold"><span className="rounded-full bg-[#F5C748] px-3 py-1.5 font-extrabold">Unpaid internship</span><span className="text-slate-700">6 months · Remote, India</span></p>
+        <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold"><span className="rounded-full bg-[#F5C748] px-3 py-1.5 font-extrabold">Unpaid internship</span><span className="text-slate-700">6 months · Remote, India</span></p><p className="mt-2 text-xs font-bold text-slate-700">9 am–6 pm IST</p>
         {role && <a href={careerEmail(role)} className="press mt-3 inline-flex w-full justify-center rounded-full bg-[#09121F] px-5 py-3 text-sm font-bold text-white">Apply by email</a>}
       </section>
-      <section className="hidden gap-8 py-10 lg:grid lg:grid-cols-[1fr_.9fr] lg:items-center lg:py-16">
+      <section className="hidden gap-8 py-10 lg:grid lg:grid-cols-[1fr_.9fr] lg:items-center lg:py-10">
         <RevealGroup>
-          <RevealItem as="p" className="text-xs font-extrabold uppercase tracking-[.18em] text-teal-800">BuiltbyGSV / Learning studio</RevealItem>
-          <RevealItem><h1 className="mt-4 text-[clamp(2.5rem,8vw,4.6rem)] font-extrabold leading-[1.03] tracking-tight">{role ? role.title : <>Two ways to<br/><span className="font-serif font-normal italic text-[#087864]">build with us.</span></>}</h1></RevealItem>
-          <RevealItem as="p" className="mt-6 max-w-lg text-base leading-7 text-slate-600">{role ? role.description : 'A place to explore the craft of software and interface design. Choose the desk that speaks to your curiosity.'}</RevealItem>
-          <RevealItem className="mt-6 flex flex-wrap gap-2"><span className="rounded-full bg-[#F5C748] px-4 py-2 text-xs font-extrabold">Unpaid internship</span><span className="rounded-full border border-slate-300 px-4 py-2 text-xs font-bold">6 months · Remote, India</span></RevealItem>
+          <RevealItem as="p" className="text-xs font-extrabold uppercase tracking-[.18em] text-teal-800">Careers at BuiltbyGSV</RevealItem>
+          <RevealItem><h1 className="mt-4 text-[clamp(2.5rem,8vw,4.6rem)] font-extrabold leading-[1.03] tracking-tight">{role ? role.title : <>Explore our<br/><span className="font-serif font-normal italic text-[#087864]">internships.</span></>}</h1></RevealItem>
+          <RevealItem as="p" className="mt-6 max-w-lg text-base leading-7 text-slate-600">{role ? role.description : 'Two six-month internships in UI/UX design and software development, open to applicants in India.'}</RevealItem>
+          <RevealItem className="mt-6 flex flex-wrap gap-2"><span className="rounded-full bg-[#F5C748] px-4 py-2 text-xs font-extrabold">Unpaid internship</span><span className="rounded-full border border-slate-300 px-4 py-2 text-xs font-bold">6 months · Remote, India</span><span className="rounded-full border border-slate-300 px-4 py-2 text-xs font-bold">9 am–6 pm IST</span></RevealItem>
           {role && <RevealItem className="mt-7"><a href={careerEmail(role)} className="press inline-flex rounded-full bg-[#09121F] px-6 py-3 text-sm font-bold text-white">Apply by email</a></RevealItem>}
         </RevealGroup>
-        <Reveal delay={.12}><OpenWorkbench /></Reveal>
+        <Reveal delay={.12}>{role ? <DeskArtwork design={role.id.startsWith('ui')} /> : <OpenWorkbench />}</Reveal>
       </section>
-      <section aria-label="Internship tracks" className="overflow-hidden rounded-xl border-2 border-[#131921] bg-[#E2F1ED] shadow-[3px_3px_0_#131921] lg:rounded-[1.8rem] lg:shadow-[6px_6px_0_#131921]">
-        <header className="flex items-center justify-between border-b-2 border-[#131921] bg-[#09121F] px-4 py-2.5 text-white sm:px-8 lg:py-4"><span className="font-mono text-xs font-bold tracking-widest">THE STUDIO WORKBENCH</span><span className="flex gap-1.5" aria-hidden><i className="h-3 w-3 rounded-full bg-[#F5C748]"/><i className="h-3 w-3 rounded-full bg-[#12B895]"/></span></header>
-        <div className={role ? 'grid' : 'grid divide-y-2 divide-[#131921] lg:grid-cols-2 lg:divide-x-2 lg:divide-y-0'}>
+      <section aria-label={role ? "Internship details" : "Available internships"} className="border-t border-[#131921]">
+        <div className={role ? 'grid' : 'grid divide-y divide-[#131921] lg:grid-cols-2 lg:divide-x lg:divide-y-0'}>
           {activeRoles.map((item, index) => (
-            <article key={item.id} className="p-3.5 sm:p-6 lg:p-8">
-              <div className={`flex items-start justify-between gap-2 ${role ? 'hidden lg:flex' : ''}`}><div><p className="font-mono text-[10px] font-bold uppercase tracking-widest text-teal-800 lg:text-xs">Desk 0{item.id.startsWith('ui') ? '1' : '2'} / {item.focus}</p><h2 className="mt-1 text-lg font-extrabold leading-tight lg:mt-2 lg:text-2xl">{item.title}</h2></div><span aria-hidden className="mt-2 block h-2.5 w-2.5 shrink-0 rounded-full bg-[#F5C748] ring-2 ring-[#131921] lg:h-3 lg:w-3"/></div>
-              <div className="hidden lg:block"><DeskArtwork design={item.id.startsWith('ui')} /></div>
-              <p className="mt-2 hidden text-sm leading-7 text-slate-700 lg:block">{item.description}</p>
-              <p className={`mt-2 text-[11px] font-extrabold text-[#087864] lg:mt-3 lg:text-xs lg:uppercase lg:tracking-wide ${role ? 'hidden lg:block' : ''}`}>6 months · Remote · Unpaid</p>
-              {role ? <div className="space-y-3 lg:mt-6 lg:space-y-5"><h3 className="text-lg font-extrabold">What you could explore</h3><ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 lg:space-y-2 lg:leading-7">{item.contributions.map(x=><li key={x}>{x}</li>)}</ul><h3 className="text-lg font-extrabold">What to bring</h3><p className="text-sm leading-7">{item.interests}</p><a href={careerEmail(item)} className="press inline-flex rounded-full bg-[#09121F] px-6 py-3 text-sm font-bold text-white">Apply by email</a></div> : <a className="press mt-2.5 inline-flex rounded-full border-2 lg:mt-6 border-[#131921] bg-white px-5 py-2.5 text-sm font-extrabold hover:bg-[#F5C748] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-teal-700" href={careerPath(item)}>Explore {index===0 ? 'design' : 'development'} internship</a>}
+            <article key={item.id} className="py-3.5 sm:p-6 lg:p-8">
+              {!role && <>
+                <h2 className="text-lg font-extrabold leading-tight lg:text-2xl">{item.title}</h2>
+                <div className="hidden lg:block"><DeskArtwork design={item.id.startsWith('ui')} /></div>
+                <p className="mt-2 hidden text-sm leading-7 text-slate-700 lg:block">{item.description}</p>
+                <p className="mt-2 text-[11px] font-extrabold text-[#087864] lg:mt-3 lg:text-xs">6 months · Remote · Unpaid · 9 am–6 pm IST</p>
+              </>}
+              {role ? <div className="space-y-3 lg:space-y-5"><h3 className="text-lg font-extrabold">What you could explore</h3><ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 lg:space-y-2 lg:leading-7">{item.contributions.map(x=><li key={x}>{x}</li>)}</ul><h3 className="text-lg font-extrabold">What to bring</h3><p className="text-sm leading-7">{item.interests}</p><a href={careerEmail(item)} className="press inline-flex rounded-full bg-[#09121F] px-6 py-3 text-sm font-bold text-white">Apply by email</a></div> : <a className="press mt-2.5 inline-flex rounded-full border-2 lg:mt-6 border-[#131921] bg-white px-5 py-2.5 text-sm font-extrabold hover:bg-[#F5C748] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-teal-700" href={careerPath(item)}>Explore {index===0 ? 'design' : 'development'} internship</a>}
             </article>
           ))}
         </div>
       </section>
       <Reveal as="section" className="mt-8 border-t border-slate-300 pt-6 lg:mt-14 lg:pt-10">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-teal-800">A learning journey</p><h2 className="mt-3 text-3xl font-extrabold">Find your rhythm.</h2>
+        <h2 className="text-2xl font-extrabold">Learning focus</h2>
         <ol className="mt-6 grid gap-5 sm:grid-cols-3">{learningJourney.map(([title,copy],index)=><li key={title} className="border-t-4 border-[#087864] pt-4"><span className="font-mono text-xs font-bold text-teal-800">0{index+1}</span><h3 className="mt-2 font-serif text-2xl italic">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{copy}</p></li>)}</ol>
-        <p className="mt-8 max-w-2xl text-sm leading-7 text-slate-600">These are unpaid learning internships, not paid positions. Start date and expectations are discussed during the application process. Please apply only for an open role using the role-specific email link.</p>
+        <p className="mt-8 max-w-2xl text-sm leading-7 text-slate-600">These are unpaid learning internships, not paid positions. Working hours are 9 am–6 pm IST. Start date, working days and breaks are discussed during the application process. Please apply only for an open role using the role-specific email link.</p>
       </Reveal>
     </main>
   );

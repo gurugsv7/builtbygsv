@@ -49,10 +49,12 @@ for (const role of OPEN_CAREERS) {
   const html = await readFile(resolve('dist', `.${path}`, 'index.html'), 'utf8');
   assert.match(html, /Unpaid/i);
   assert.match(html, /hr@builtbygsv.in/);
+  assert.match(html, /9 am–6 pm IST/);
   const graph = JSON.parse(html.match(/<script id="structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
   const job = graph["@graph"].find((node: { "@type": string }) => node["@type"] === "JobPosting");
   assert.ok(job && job.title === role.title && /unpaid/i.test(job.description));
   assert.equal(job.datePosted, role.datePosted);
+  assert.match(job.description, /9 am–6 pm IST/);
   assert.equal(job.employmentType, 'INTERN');
   assert.equal(job.jobLocationType, 'TELECOMMUTE');
   assert.equal(job.applicantLocationRequirements.name, 'India');

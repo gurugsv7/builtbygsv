@@ -78,7 +78,7 @@ with sync_playwright() as p:
             assert careers.get_by_role('link', name='About us').get_attribute('href') == '/about'
         page.goto(BASE + '/careers', wait_until='networkidle')
         careers = page.locator('main:visible')
-        assert careers.get_by_role('heading', name='Two ways to build with us.').is_visible()
+        assert careers.get_by_role('heading', name='Explore our internships.').is_visible()
         assert careers.get_by_text('Unpaid internship', exact=True).filter(visible=True).is_visible()
         for role_slug, role_name in [('ui-ux-design-intern-unpaid', 'UI/UX Design Intern'), ('software-development-intern-unpaid', 'Software Development Intern')]:
             page.goto(BASE + '/careers/' + role_slug, wait_until='networkidle')

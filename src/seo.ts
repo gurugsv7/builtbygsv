@@ -319,7 +319,7 @@ export interface JobPostingInput { id: string; title: string; description: strin
 /** JobPosting markup for a remote India internship, applied for by email (so directApply is false). */
 export const createJobPostingSchema = (job: JobPostingInput) => {
   const url = `${SITE_URL}${job.path}`;
-  const html = `<p>${job.description}</p><p><strong>Work you could contribute to:</strong></p><ul>${job.contributions.map(item => `<li>${item}</li>`).join('')}</ul><p><strong>What to bring:</strong> ${job.interests}</p><p>This is a ${job.duration} 100% remote internship open to candidates based in India. ${job.unpaid ? "This internship is unpaid (no stipend or salary). Start date and expected working hours are discussed during the application process." : "Start date and compensation are confirmed during application discussions."} Apply by email to ${job.applicationEmail ?? brandEntity.email}.</p>`;
+  const html = `<p>${job.description}</p><p><strong>Work you could contribute to:</strong></p><ul>${job.contributions.map(item => `<li>${item}</li>`).join('')}</ul><p><strong>What to bring:</strong> ${job.interests}</p><p>This is a ${job.duration} 100% remote internship open to candidates based in India. ${job.unpaid ? "This internship is unpaid (no stipend or salary). Working hours are 9 am–6 pm IST. Start date, working days and breaks are discussed during the application process." : "Start date and compensation are confirmed during application discussions."} Apply by email to ${job.applicationEmail ?? brandEntity.email}.</p>`;
   return {
     '@type': 'JobPosting',
     '@id': `${url}#job`,
