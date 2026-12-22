@@ -34,7 +34,8 @@ try:
                 assert " ".join(h1.inner_text().split()) == title, (route, h1.inner_text())
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 terms = page.locator("main:visible").inner_text()
-                assert "3 months" in terms and "Unpaid" in terms and "9 am–6 pm IST" in terms
+                assert page.get_by_text("Unpaid internship · 3 months · Remote, India · 9 am–6 pm IST", exact=True).filter(visible=True).count() == 1
+                assert page.locator("main dl:visible").count() == 0, "Terms must remain inline, without a facts box"
                 assert "6 months" not in terms and "THE STUDIO WORKBENCH" not in terms
                 if name == "overview":
                     actions = [page.locator("main a[href$='/" + slug + "']:visible") for slug in ("ui-ux-design-intern-unpaid", "software-development-intern-unpaid")]
