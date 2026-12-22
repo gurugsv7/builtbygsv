@@ -1,5 +1,5 @@
 import { BRIEF_STEPS } from '../src/data/projectBrief.ts';
-import { CAREERS, careerPath } from '../src/data/careers.ts';
+import { applicationsClosed, CAREERS, careerPath } from '../src/data/careers.ts';
 import { WEBSITE_INFORMATION } from '../src/data/websiteInformation.ts';
 import { AUDIT_METHOD, BUSINESS_REGISTRATION, EXCLUDED_EVIDENCE_PROJECTS, type WebsiteAudit } from '../src/data/credibility.ts';
 import auditData from '../src/data/websiteAudits.json';
@@ -13,7 +13,6 @@ import { appRouteMetadata, notFoundMetadata } from '../src/routes.ts';
 import {
   createBlogPostSchema,
   createContentPageSchema,
-  createJobPostingSchema,
   createOrganizationSchema,
   createServiceAreaSchema,
   locationPages,
@@ -237,32 +236,13 @@ staticPageContent['/start-project'] = {
   sections: [...BRIEF_STEPS.map(step => ({ heading: step.title, paragraphs: [step.description], bullets: step.fields.map(field => field.label) })), { heading: 'Review and send', paragraphs: ['Download or copy the full brief and attach or paste it into your email. Nothing is submitted automatically. You can optionally save a draft in your browser and delete it later.'] }],
 };
 
-staticPageContent['/careers'] = {
-  eyebrow: 'Careers at BuiltbyGSV',
-  heading: 'Build with purpose. Grow through the work.',
-  intro: 'We are hiring Full Stack Developer and Software Developer Interns for six-month internships at BuiltbyGSV. All roles are remote, open to candidates in India.',
-  sections: [
-    ...CAREERS.map(role => ({ heading: role.title, paragraphs: [role.description, `Duration: ${role.duration}.`, `Location: ${role.location}.`], bullets: [...role.contributions], links: [{ label: `${role.title}: role details and how to apply`, href: careerPath(role) }] })),
-    { heading: 'Apply by email', paragraphs: ['Email admin@builtbygsv.in with the role in the subject, a short introduction, your resume or profile, relevant work and availability. Start date, work arrangement and compensation will be confirmed during application discussions.'] },
-  ],
-};
-for (const role of CAREERS) {
-  staticPageContent[careerPath(role)] = {
-    eyebrow: `Careers · ${role.duration} internship · ${role.location}`, heading: role.title, intro: role.description,
-    sections: [
-      { heading: 'Work you could contribute to', bullets: [...role.contributions] },
-      { heading: 'More opportunities', links: [{ label: 'All open internships at BuiltbyGSV', href: '/careers' }, ...CAREERS.filter(other => other.id !== role.id).map(other => ({ label: other.title, href: careerPath(other) }))] },
-      { heading: 'What to bring', paragraphs: [role.interests] },
-      { heading: 'Apply by email', paragraphs: [`Email admin@builtbygsv.in with ${role.title} in the subject. Include an introduction, your resume or profile, work samples and availability. The internship lasts six months. The role is remote, open to candidates in India. Start date and compensation will be confirmed during application discussions.`] },
-    ],
+for (const path of ['/careers', ...CAREERS.map(careerPath)]) {
+  staticPageContent[path] = {
+    eyebrow: 'Careers at BuiltbyGSV',
+    heading: 'Applications are closed',
+    intro: applicationsClosed,
+    sections: [],
   };
-}
-staticPageContent['/careers'].schemaNodes = [{
-  '@type': 'ItemList', '@id': `${SITE_URL}/careers#openings`, name: 'Open internships at BuiltbyGSV',
-  itemListElement: CAREERS.map((role, index) => ({ '@type': 'ListItem', position: index + 1, name: role.title, url: `${SITE_URL}${careerPath(role)}` })),
-}];
-for (const role of CAREERS) {
-  staticPageContent[careerPath(role)].schemaNodes = [createJobPostingSchema({ ...role, path: careerPath(role) })];
 }
 staticPageContent['/website-information'] = {
   eyebrow: 'Website information', heading: 'Using this website. Contacting our studio.',
@@ -784,7 +764,7 @@ const SITE_CONTENT_UPDATED = '2026-12-06';
 const sitemapXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-  ...allRenderPages.map((page) => {
+  ...allRenderPages.filter(page => !page.path.startsWith('/careers/')).map((page) => {
     const rule = CHANGE_FREQUENCY.find((entry) => entry.match(page.path))!;
     // A page-specific date is only used when it is newer than the shared shell.
     const own =
@@ -831,7 +811,7 @@ const llmsTxt = [
   `- [Business registration and dated website audits](${SITE_URL}/trust): Official verification routes, project scope and Lighthouse lab reports. Registration is not a government endorsement; lab scores are not search rankings.`,
   '',
   '## Careers',
-  ...CAREERS.map(role => `- [${role.title}](${SITE_URL}${careerPath(role)}): ${role.duration} internship, ${role.location}. ${role.description} Apply to admin@builtbygsv.in.`),
+  applicationsClosed,
   '',
   '## Services',
   ...Object.values(SERVICES).map(

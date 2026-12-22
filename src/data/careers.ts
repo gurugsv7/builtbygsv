@@ -41,3 +41,5 @@ export const careerEmail = (role: Career) => {
   const body = `Hello BuiltbyGSV,\n\nI would like to apply for the ${role.title} internship (${role.duration}).\n\nName:\nAvailability to start:\nLocation / time zone:\nResume or profile link:\nWork samples or GitHub:\n\nA little about my interests and relevant work:\n`;
   return `mailto:${brandEntity.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
+
+export const applicationsClosed = 'Thank you for your interest in BuiltbyGSV. We have no open positions right now. Please do not email applications or résumés. Future openings will appear here.';

@@ -171,7 +171,7 @@ function MobileContact({ onBack, onStartProject }: ContactScreenProps) {
 
       <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
         <a href="/careers" className="flex items-center justify-between gap-3 border-b border-slate-100 p-4 text-xs font-extrabold">
-          <span>Careers<span className="mt-0.5 block text-[11px] font-medium text-slate-500">Two six-month engineering internships. View roles and apply.</span></span>
+          <span>Careers<span className="mt-0.5 block text-[11px] font-medium text-slate-500">Applications are closed.</span></span>
           <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
         </a>
         <a href={`mailto:${brandEntity.email}?subject=BuiltbyGSV%20business%20enquiry`} className="flex items-center justify-between gap-3 p-4 text-xs font-extrabold">
@@ -255,7 +255,7 @@ function DesktopContact({ onBack, onStartProject }: ContactScreenProps) {
           <div className="mt-6 grid grid-cols-2 gap-3">
             <a href="/careers" className="lift group rounded-2xl border border-slate-200 bg-white p-4">
               <span className="flex items-center justify-between text-sm font-extrabold">Careers <ArrowUpRight className="nudge-ur h-4 w-4 text-[#0F8B75]" /></span>
-              <span className="mt-1 block text-xs leading-5 text-slate-500">Two six-month engineering internships. View roles and apply.</span>
+              <span className="mt-1 block text-xs leading-5 text-slate-500">Applications are closed.</span>
             </a>
             <a href={`mailto:${brandEntity.email}?subject=BuiltbyGSV%20business%20enquiry`} className="lift group rounded-2xl border border-slate-200 bg-white p-4">
               <span className="flex items-center justify-between text-sm font-extrabold">General &amp; business <ArrowUpRight className="nudge-ur h-4 w-4 text-[#0F8B75]" /></span>

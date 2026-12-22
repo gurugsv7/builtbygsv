@@ -85,7 +85,7 @@ export function MobileStudioOverview({ recentProject, onNavigate, onOpenProjectD
       </div>
     </section>
     <div className="grid grid-cols-2 gap-3 pb-3">
-      {[{ screen: 'careers', title: 'Careers', subtitle: 'We’re hiring interns' }, { screen: 'process', title: 'How we build', subtitle: 'Scope to release' }].map(item => (
+      {[{ screen: 'careers', title: 'Careers', subtitle: 'Applications closed' }, { screen: 'process', title: 'How we build', subtitle: 'Scope to release' }].map(item => (
         <button key={item.screen} onClick={() => onNavigate(item.screen as ScreenType)} className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-[#E2F1ED]/40 p-3 text-left transition-transform active:scale-[0.97]">
           <span><span className="block text-xs font-extrabold">{item.title}</span><span className="mt-1 block text-[10px] text-slate-500">{item.subtitle}</span></span>
           <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#0F8B75]" />

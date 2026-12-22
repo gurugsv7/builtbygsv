@@ -37,16 +37,12 @@ for (const url of urls) {
     assert.ok(knownPaths.has(target.pathname) || ['/tour', '/connect', '/devday'].includes(target.pathname), `${path}: broken internal link ${link[1]}`);
   }
 }
-const careersHtml = await readFile('dist/careers/index.html', 'utf8');
-for (const role of CAREERS) {
-  assert.ok(careersHtml.includes(`href="${careerPath(role)}"`), `/careers: missing crawlable link to ${role.title}`);
-  const html = await readFile(resolve('dist', `.${careerPath(role)}`, 'index.html'), 'utf8');
-  const graph = JSON.parse(html.match(/<script id="structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
-  const job = (graph['@graph'] as Record<string, unknown>[]).find(node => node['@type'] === 'JobPosting');
-  assert.ok(job, `${role.title}: missing JobPosting structured data`);
-  for (const field of ['title', 'description', 'datePosted', 'hiringOrganization', 'jobLocation', 'jobLocationType', 'applicantLocationRequirements', 'employmentType']) assert.ok(job[field], `${role.title}: JobPosting missing ${field}`);
-  assert.equal(job.title, role.title);
+for (const path of ['/careers', ...CAREERS.map(careerPath)]) {
+  const html = await readFile(resolve('dist', `.${path}`, 'index.html'), 'utf8');
+  assert.match(html, /Applications are closed/);
+  assert.doesNotMatch(html, /JobPosting|Apply by email/i);
 }
+assert.ok(!urls.some(url => url.includes('/careers/')));
 const work = await readFile('dist/projects/index.html', 'utf8');
 assert.match(work, /<a href="https:\/\/www\.builtbygsv\.in\/projects\/s4skillup"/, 'Case studies need crawlable links before JavaScript runs');
 const trust = await readFile('dist/trust/index.html', 'utf8');

@@ -6,7 +6,7 @@ import { FOOTER_GUIDES } from '../content/hubPages';
 
 const groups = [
   { title: 'Build with us', links: [['/services', 'Services'], ['/projects', 'Selected work'], ['/process', 'Our process'], ['/pricing', 'Pricing & scope'], ['/start-project', 'Start a Project']] },
-  { title: 'BuiltbyGSV', links: [['/about', 'About us'], ['/trust', 'Registration & website audits'], ['/careers', 'Careers · We’re hiring'], ['/insights', 'Insights'], ['/contact', 'Contact']] },
+  { title: 'BuiltbyGSV', links: [['/about', 'About us'], ['/trust', 'Registration & website audits'], ['/careers', 'Careers'], ['/insights', 'Insights'], ['/contact', 'Contact']] },
   { title: 'Helpful information', links: [['/faq', 'FAQs'], ['/website-information', 'Website & enquiries'], ['/web-software-developer-karaikal', 'Karaikal'], ['/web-software-developer-bengaluru', 'Bengaluru'], ['/web-software-developer-thanjavur', 'Thanjavur']] },
   { title: 'Guides', links: [...FOOTER_GUIDES.map(guide => [guide.href, guide.label]), ['/insights', 'All guides →']] },
 ];

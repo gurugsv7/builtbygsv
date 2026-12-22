@@ -985,7 +985,7 @@ export const problemGuides: BlogPost[] = [
         heading: 'Use the free tools you already have',
         paragraphs: [
           'Student offers such as the GitHub Student Developer Pack cover hosting credits, domains and developer tools worth far more than a student budget. Our free tools guide lists the ones that are genuinely useful and how to claim them from an Indian college.',
-          'If you want to work on shipped products alongside a studio, BuiltbyGSV runs six-month software and web engineering internships.',
+          'BuiltbyGSV internship applications are currently closed.',
         ],
       },
     ],
