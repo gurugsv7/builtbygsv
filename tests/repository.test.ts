@@ -4,7 +4,7 @@ import test from 'node:test';
 import { blogPosts } from '../src/blog';
 import { blogRouteMetadata, getBlogRoute } from '../src/blogRoutes';
 import { PROJECTS } from '../src/data/mockData';
-import { CAREERS, careerEmail, careerPath, getCareerFromPath } from '../src/data/careers';
+import { CAREERS, OPEN_CAREERS, ARCHIVED_CAREERS, APPLICATION_EMAIL, careerEmail, careerPath, getCareerFromPath } from '../src/data/careers';
 import { brandEntity } from '../src/seo';
 import {
   appRouteMetadata,
@@ -36,17 +36,17 @@ test('project routes are unique, canonical, and resolve to their project', () =>
   }
 });
 
-test('confirmed internship roles have routes, six-month terms and the business application address', () => {
-  assert.deepEqual(CAREERS.map(role => role.title), ['Full Stack Developer Intern', 'Software Developer Intern']);
+test('confirmed internship roles have routes, active three-month terms and the business application address', () => {
+  assert.deepEqual(OPEN_CAREERS.map(role => role.title), ['UI/UX Design Intern', 'Software Development Intern']);
   assert.equal(brandEntity.email, 'admin@builtbygsv.in');
   for (const role of CAREERS) {
-    assert.equal(role.duration, '6 months');
+    assert.equal(role.duration, OPEN_CAREERS.some(open => open.id === role.id) ? '3 months' : '6 months');
     assert.equal(getScreenFromPath(careerPath(role)), 'careers');
     assert.equal(getCareerFromPath(`${careerPath(role)}/`), role);
     assert.ok(getAppRouteMetadata(careerPath(role)).title.includes(role.title));
     const application = new URL(careerEmail(role));
     assert.equal(application.protocol, 'mailto:');
-    assert.equal(application.pathname, brandEntity.email);
+    assert.equal(application.pathname, APPLICATION_EMAIL);
     assert.ok(application.searchParams.get('subject')?.includes(role.title));
   }
   assert.equal(getScreenFromPath('/careers/unknown-role'), 'not-found');
@@ -72,7 +72,7 @@ test('sitemap contains every public route and no stale project routes', async ()
   const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
   const actual = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   const expectedPaths = new Set([
-    ...Object.keys(appRouteMetadata).filter(path => !path.startsWith('/careers/')),
+    ...Object.keys(appRouteMetadata).filter(path => !ARCHIVED_CAREERS.some(role => careerPath(role) === path)),
     ...PROJECTS.map((project) => `/projects/${project.id}`),
     ...locationPages.map((page) => page.path),
     ...serviceAreaPages.map((page) => page.path),

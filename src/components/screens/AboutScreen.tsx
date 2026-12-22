@@ -86,7 +86,7 @@ export const AboutScreen = ({ onBack, onOpenMenu, onStartProject }: AboutScreenP
           </RevealItem>
         </RevealGroup>
 
-        <a href="/careers" className="lift group mb-8 flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-6 font-bold">Applications are closed. <span className="inline-flex items-center gap-1 text-sm text-[#0F8B75]"><span className="u-link">Careers</span> <ArrowUpRight className="nudge-ur h-4 w-4" /></span></a>
+        <a href="/careers" className="lift group mb-8 flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-6 font-bold">Explore unpaid internships. <span className="inline-flex items-center gap-1 text-sm text-[#0F8B75]"><span className="u-link">Careers</span> <ArrowUpRight className="nudge-ur h-4 w-4" /></span></a>
         <Reveal as="section" className="brush-banner-dark flex items-center justify-between gap-6 p-10 text-white">
           <div><h2 className="text-2xl font-extrabold">Have something worth building?</h2><p className="mt-3 text-sm text-slate-300">Tell us about what you're building.</p></div>
           <button onClick={onStartProject} className="press group inline-flex items-center gap-3 rounded-full bg-[#F5C748] px-5 py-3 text-sm font-extrabold text-[#131921]">Start a Project <ArrowRight className="nudge-r h-4 w-4" /></button>

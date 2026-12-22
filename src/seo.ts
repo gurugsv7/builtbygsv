@@ -314,12 +314,12 @@ export const createBlogPostSchema = (post: {
   ];
 };
 
-export interface JobPostingInput { id: string; title: string; description: string; contributions: readonly string[]; interests: string; duration: string; datePosted: string; path: string }
+export interface JobPostingInput { id: string; title: string; description: string; contributions: readonly string[]; interests: string; duration: string; datePosted: string; path: string; applicationEmail?: string; unpaid?: boolean }
 
 /** JobPosting markup for a remote India internship, applied for by email (so directApply is false). */
 export const createJobPostingSchema = (job: JobPostingInput) => {
   const url = `${SITE_URL}${job.path}`;
-  const html = `<p>${job.description}</p><p><strong>Work you could contribute to:</strong></p><ul>${job.contributions.map(item => `<li>${item}</li>`).join('')}</ul><p><strong>What to bring:</strong> ${job.interests}</p><p>This is a ${job.duration} remote internship open to candidates based in India. Start date and compensation are confirmed during application discussions. Apply by email to ${brandEntity.email}.</p>`;
+  const html = `<p>${job.description}</p><p><strong>Work you could contribute to:</strong></p><ul>${job.contributions.map(item => `<li>${item}</li>`).join('')}</ul><p><strong>What to bring:</strong> ${job.interests}</p><p>This is a ${job.duration} 100% remote internship open to candidates based in India. ${job.unpaid ? "This internship is unpaid (no stipend or salary). Working hours are 9 am–6 pm IST. Start date, working days and breaks are discussed during the application process." : "Start date and compensation are confirmed during application discussions."} Apply by email to ${job.applicationEmail ?? brandEntity.email}.</p>`;
   return {
     '@type': 'JobPosting',
     '@id': `${url}#job`,
@@ -327,13 +327,12 @@ export const createJobPostingSchema = (job: JobPostingInput) => {
     description: html,
     datePosted: job.datePosted,
     employmentType: 'INTERN',
-    directApply: false,
+    directApply: Boolean(job.applicationEmail),
     url,
     identifier: { '@type': 'PropertyValue', name: 'BuiltbyGSV', value: job.id },
     hiringOrganization: { '@type': 'Organization', name: brandEntity.studioName, sameAs: SITE_URL, '@id': `${SITE_URL}/#organization` },
     jobLocationType: 'TELECOMMUTE',
     applicantLocationRequirements: { '@type': 'Country', name: 'India' },
-    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' } },
     industries: 'Software development',
   };
 };

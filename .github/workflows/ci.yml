@@ -20,6 +20,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Install browser smoke dependency
+        run: python -m pip install playwright==1.57.0
+      - name: Verify careers at mobile and desktop sizes
+        run: python tests/careers_mobile_smoke.py
+      - name: Upload careers viewport review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-viewport-review
+          path: careers-review/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Prepare Cloudflare Pages output
         run: npx tsx scripts/pages-postbuild.ts
       - run: npm audit --audit-level=high

@@ -33,7 +33,7 @@ export function MobileAboutScreen({ onBack, onOpenMenu, onStartProject }: Props)
     </section>
     <a href="/process" className="flex items-center justify-between gap-3 rounded-2xl border border-teal-200/70 bg-[#E2F1ED] p-4"><span><span className="block text-xs font-extrabold">How we build</span><span className="mt-1 block text-[11px] text-slate-600">Understand, design, build, validate and improve.</span></span><ArrowRight className="h-4 w-4 shrink-0 text-[#0F8B75]" /></a>
     <p className="px-1 text-[11px] leading-6 text-slate-500">BuiltbyGSV connects product design and engineering. Based in Puducherry, we work with businesses in Karaikal, Bengaluru, Thanjavur and remotely across India.</p>
-    <a href="/careers" className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 text-xs font-extrabold">Careers · Applications closed<ArrowRight className="h-4 w-4 text-[#0F8B75]" /></a>
+    <a href="/careers" className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 text-xs font-extrabold">Careers · Unpaid internships<ArrowRight className="h-4 w-4 text-[#0F8B75]" /></a>
     <button onClick={onStartProject} className="brush-banner-dark flex w-full items-center justify-between gap-3 p-5 text-left text-white"><span><span className="block font-handwritten text-xl">Start a Project</span><span className="mt-1 block text-[11px] text-slate-300">Tell us what you’re building.</span></span><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F5C748] text-[#131921]"><ArrowRight className="h-5 w-5" /></span></button>
   </main>;
 }
