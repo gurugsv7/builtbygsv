@@ -119,6 +119,14 @@ test('deployment configuration applies the expected baseline security headers', 
   ]) {
     assert(globalHeaders.has(header), `Missing ${header}`);
   }
+
+  const policy = String(globalHeaders.get('Content-Security-Policy'));
+  const directives = policy.split(';').map(part => part.trim().split(/\s+/));
+  assert.deepEqual(directives.find(([name]) => name === 'script-src'), [
+    'script-src', "'self'", 'https://static.cloudflareinsights.com',
+  ]);
+  // Cloudflare posts to the proxied site's own /cdn-cgi/rum endpoint.
+  assert.ok(directives.find(([name]) => name === 'connect-src')?.includes("'self'"));
 });
 
 test('organization schema has stable, internally referenced entities', () => {
