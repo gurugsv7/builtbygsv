@@ -68,7 +68,7 @@ with sync_playwright() as p:
         page.wait_for_url(BASE + '/start-project')
         assert page.get_by_role('heading', name='Start a Project.').is_visible()
         assert page.get_by_role('dialog').count() == 0
-        for route in ['/careers', '/careers/full-stack-developer-intern', '/careers/software-developer-intern']:
+        for route in ['/careers/full-stack-developer-intern', '/careers/software-developer-intern']:
             page.goto(BASE + route, wait_until='networkidle')
             careers = page.locator('main:visible')
             assert careers.get_by_role('heading', name='Applications are closed', exact=True).is_visible()
@@ -76,6 +76,15 @@ with sync_playwright() as p:
             assert careers.locator('a[href^="mailto:"], a[href^="/careers/"]').count() == 0
             assert careers.get_by_role('link', name='Explore our work').get_attribute('href') == '/projects'
             assert careers.get_by_role('link', name='About us').get_attribute('href') == '/about'
+        page.goto(BASE + '/careers', wait_until='networkidle')
+        careers = page.locator('main:visible')
+        assert careers.get_by_role('heading', name='Two ways to build with us.').is_visible()
+        assert careers.get_by_text('Unpaid internship', exact=True).is_visible()
+        for role_slug, role_name in [('ui-ux-design-intern-unpaid', 'UI/UX Design Intern'), ('software-development-intern-unpaid', 'Software Development Intern')]:
+            page.goto(BASE + '/careers/' + role_slug, wait_until='networkidle')
+            assert careers.get_by_role('heading', name=role_name, exact=True, level=1).is_visible()
+            assert careers.locator('a[href^="mailto:hr@builtbygsv.in"]').count() >= 1
+            assert careers.get_by_text('Unpaid internship', exact=True).is_visible()
         if width < 1024:
             page.get_by_role('navigation', name='Primary navigation').get_by_role('link', name='Contact', exact=True).click()
             page.wait_for_url(BASE + '/contact')

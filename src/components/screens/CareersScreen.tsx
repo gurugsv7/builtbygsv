@@ -1,15 +1,76 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { applicationsClosed } from '../../data/careers';
+import { applicationsClosed, OPEN_CAREERS, getCareerFromPath, isOpenCareer, careerPath, careerEmail, learningJourney } from '../../data/careers';
 import { DrawnUnderline, Reveal, RevealGroup, RevealItem, Tilt } from '../../motion/primitives';
 import { DURATION, EASE } from '../../motion/tokens';
 
 export function CareersScreen() {
+  const role = getCareerFromPath(window.location.pathname);
+  const reduce = useReducedMotion();
+  if (role && !isOpenCareer(role)) return <ClosedCareersScreen />;
+  const activeRoles = role ? OPEN_CAREERS.filter(item => item.id === role.id) : OPEN_CAREERS;
+  return (
+    <main className="mx-auto w-full max-w-6xl px-5 pb-16 pt-5 text-[#131921] sm:px-8 lg:px-10">
+      <a href={role ? '/careers' : '/'} className="inline-flex items-center gap-2 py-2 text-sm font-bold text-slate-600 hover:text-teal-800"><ArrowLeft aria-hidden className="h-4 w-4" />{role ? 'All internships' : 'Home'}</a>
+      <section className="grid gap-8 py-10 lg:grid-cols-[1fr_.9fr] lg:items-center lg:py-16">
+        <RevealGroup>
+          <RevealItem as="p" className="text-xs font-extrabold uppercase tracking-[.18em] text-teal-800">BuiltbyGSV / Learning studio</RevealItem>
+          <RevealItem><h1 className="mt-4 text-[clamp(2.5rem,8vw,4.6rem)] font-extrabold leading-[1.03] tracking-tight">{role ? role.title : <>Two ways to<br/><span className="font-serif font-normal italic text-[#087864]">build with us.</span></>}</h1></RevealItem>
+          <RevealItem as="p" className="mt-6 max-w-lg text-base leading-7 text-slate-600">{role ? role.description : 'A place to explore the craft of software and interface design. Choose the desk that speaks to your curiosity.'}</RevealItem>
+          <RevealItem className="mt-6 flex flex-wrap gap-2"><span className="rounded-full bg-[#F5C748] px-4 py-2 text-xs font-extrabold">Unpaid internship</span><span className="rounded-full border border-slate-300 px-4 py-2 text-xs font-bold">6 months · Remote, India</span></RevealItem>
+          {role && <RevealItem className="mt-7"><a href={careerEmail(role)} className="press inline-flex rounded-full bg-[#09121F] px-6 py-3 text-sm font-bold text-white">Apply by email</a></RevealItem>}
+        </RevealGroup>
+        <Reveal delay={.12}><OpenWorkbench /></Reveal>
+      </section>
+      <section aria-label="Internship tracks" className="overflow-hidden rounded-[1.8rem] border-2 border-[#131921] bg-[#E2F1ED] shadow-[6px_6px_0_#131921]">
+        <header className="flex items-center justify-between border-b-2 border-[#131921] bg-[#09121F] px-5 py-4 text-white sm:px-8"><span className="font-mono text-xs font-bold tracking-widest">THE STUDIO WORKBENCH</span><span className="flex gap-1.5" aria-hidden><i className="h-3 w-3 rounded-full bg-[#F5C748]"/><i className="h-3 w-3 rounded-full bg-[#12B895]"/></span></header>
+        <div className={role ? 'grid' : 'grid divide-y-2 divide-[#131921] lg:grid-cols-2 lg:divide-x-2 lg:divide-y-0'}>
+          {activeRoles.map((item, index) => (
+            <Reveal key={item.id} as="article" y={reduce ? 0 : 8} className="p-5 sm:p-8">
+              <div className="flex items-start justify-between gap-4"><div><p className="font-mono text-xs font-bold uppercase tracking-widest text-teal-800">Desk 0{item.id.startsWith('ui') ? '1' : '2'} / {item.focus}</p><h2 className="mt-2 text-2xl font-extrabold">{item.title}</h2></div><span aria-hidden className="mt-2 block h-3 w-3 shrink-0 rounded-full bg-[#F5C748] ring-2 ring-[#131921]"/></div>
+              <DeskArtwork design={item.id.startsWith('ui')} />
+              <p className="text-sm leading-7 text-slate-700">{item.description}</p>
+              <p className="mt-3 text-xs font-extrabold uppercase tracking-wide text-[#087864]">6 months · Remote · Unpaid</p>
+              {role ? <div className="mt-6 space-y-5"><h3 className="text-lg font-extrabold">What you could explore</h3><ul className="list-disc space-y-2 pl-5 text-sm leading-7">{item.contributions.map(x=><li key={x}>{x}</li>)}</ul><h3 className="text-lg font-extrabold">What to bring</h3><p className="text-sm leading-7">{item.interests}</p><a href={careerEmail(item)} className="press inline-flex rounded-full bg-[#09121F] px-6 py-3 text-sm font-bold text-white">Apply by email</a></div> : <a className="press mt-6 inline-flex rounded-full border-2 border-[#131921] bg-white px-5 py-2.5 text-sm font-extrabold hover:bg-[#F5C748] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-teal-700" href={careerPath(item)}>Explore {index===0 ? 'design' : 'development'} internship</a>}
+            </Reveal>
+          ))}
+        </div>
+      </section>
+      <Reveal as="section" className="mt-14 border-t border-slate-300 pt-10">
+        <p className="text-xs font-extrabold uppercase tracking-widest text-teal-800">A learning journey</p><h2 className="mt-3 text-3xl font-extrabold">Find your rhythm.</h2>
+        <ol className="mt-6 grid gap-5 sm:grid-cols-3">{learningJourney.map(([title,copy],index)=><li key={title} className="border-t-4 border-[#087864] pt-4"><span className="font-mono text-xs font-bold text-teal-800">0{index+1}</span><h3 className="mt-2 font-serif text-2xl italic">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{copy}</p></li>)}</ol>
+        <p className="mt-8 max-w-2xl text-sm leading-7 text-slate-600">These are unpaid learning internships, not paid positions. Start date and expectations are discussed during the application process. Please apply only for an open role using the role-specific email link.</p>
+      </Reveal>
+    </main>
+  );
+}
+
+function OpenWorkbench() {
+  const reduce = useReducedMotion();
+  return <svg aria-hidden viewBox="0 0 460 300" className="mx-auto block w-full max-w-md" fill="none" stroke="#131921" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="231" cy="151" r="141" fill="#E2F1ED" stroke="none"/><circle cx="377" cy="65" r="31" fill="#F5C748" stroke="none"/>
+    <rect x="48" y="62" width="364" height="206" rx="12" fill="#131921"/><rect x="42" y="56" width="364" height="206" rx="12" fill="#B4E4D8"/><path d="M42 85h364" strokeWidth="3"/><circle cx="61" cy="71" r="4" fill="#F5C748"/><circle cx="76" cy="71" r="4" fill="white"/><circle cx="91" cy="71" r="4" fill="#12B895"/>
+    <path d="M64 215h319M80 215v30m287-30v30M224 99v115" strokeWidth="3"/>
+    <motion.g initial={reduce ? false : {opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.5,delay:reduce?0:.2}}><rect x="83" y="114" width="118" height="82" rx="7" fill="white"/><rect x="95" y="127" width="30" height="54" rx="4" fill="#E2F1ED"/><rect x="135" y="127" width="52" height="19" rx="3" fill="#F5C748"/><path d="M135 155h38m-38 11h46m-46 11h25"/><path d="M141 196v19m-22 0h44"/></motion.g>
+    <motion.g initial={reduce ? false : {opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.5,delay:reduce?0:.35}}><rect x="248" y="114" width="118" height="82" rx="7" fill="#09121F"/><path d="M263 131h15m8 0h37m-60 14h48m-48 14h25m9 0h50m-84 14h58" stroke="#B4E4D8"/><path d="M306 196v19m-22 0h44"/></motion.g>
+    <motion.g style={{transformOrigin:'224px 30px'}} initial={reduce?false:{rotate:-27,y:70}} animate={{rotate:reduce?0:[-27,6,0],y:0}} transition={{duration:reduce?0:1.2,ease:EASE.out}}><path d="M180 61l44-31 44 31"/><circle cx="224" cy="30" r="4" fill="#F5C748"/><rect x="169" y="54" width="110" height="35" rx="5" fill="#F5C748"/><text x="224" y="77" textAnchor="middle" fontSize="18" fontWeight="700" fill="#131921" stroke="none">OPEN</text></motion.g>
+    <path d="M22 270h414" strokeWidth="3"/>
+  </svg>;
+}
+function DeskArtwork({design}:{design:boolean}) {
+  const reduce=useReducedMotion();
+  return <svg aria-hidden viewBox="0 0 360 160" className="my-5 block h-auto w-full" fill="none" stroke="#131921" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+    <rect x="8" y="14" width="344" height="130" rx="12" fill={design?'#FFF9E2':'#C7E8DF'}/><path d="M22 126h312"/>
+    {design ? <><rect x="27" y="28" width="112" height="87" rx="5" fill="white"/><path d="M39 40h83M39 50h28"/><rect x="39" y="59" width="34" height="44" rx="4" fill="#B4E4D8"/><rect x="81" y="59" width="43" height="18" rx="3" fill="#F5C748"/><path d="M82 87h38m-38 9h28"/><motion.g initial={reduce?false:{x:-8,opacity:0}} whileInView={{x:0,opacity:1}} viewport={{once:true}}><rect x="155" y="38" width="55" height="77" rx="8" fill="#131921"/><rect x="159" y="43" width="47" height="67" rx="5" fill="white"/><rect x="165" y="51" width="35" height="20" rx="3" fill="#B4E4D8"/><path d="M165 81h35m-35 7h28"/><rect x="165" y="95" width="35" height="8" rx="3" fill="#F5C748"/></motion.g><rect x="239" y="44" width="72" height="57" rx="4" fill="#F5C748" transform="rotate(7 275 72)"/><path d="M251 57h39m-39 13h31m-39 13h35"/></> : <><rect x="30" y="28" width="190" height="92" rx="6" fill="#09121F"/><path d="M30 46h190" stroke="#B4E4D8"/><circle cx="41" cy="37" r="3" fill="#F5C748" stroke="none"/><circle cx="51" cy="37" r="3" fill="#12B895" stroke="none"/>{[0,1,2,3,4].map(i=><motion.path key={i} d={`M${48+i%2*12} ${60+i*10}h${[90,130,62,112,42][i]}`} stroke={i%2?'#F5C748':'#B4E4D8'} strokeWidth="3" initial={reduce?false:{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true}} transition={{delay:reduce?0:i*.12,duration:reduce?0:.35}}/>) }<rect x="238" y="48" width="90" height="64" rx="5" fill="white"/><path d="M248 62l4 4 7-8m-11 20 4 4 7-8m-11 20 4 4 7-8" stroke="#087864" strokeWidth="3"/><path d="M266 63h49m-49 16h38m-38 16h45"/></>}
+  </svg>;
+}
+
+function ClosedCareersScreen() {
   const reduce = useReducedMotion();
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pt-5 text-[#131921] sm:px-8 lg:px-10 lg:pt-8">
-      <a href="/" className="group inline-flex items-center gap-2 py-2 text-sm font-bold text-slate-600 hover:text-teal-800">
-        <ArrowLeft aria-hidden="true" className="nudge-l h-4 w-4" /> Home
+      <a href="/careers" className="group inline-flex items-center gap-2 py-2 text-sm font-bold text-slate-600 hover:text-teal-800">
+        <ArrowLeft aria-hidden="true" className="nudge-l h-4 w-4" /> Careers
       </a>
       <section className="grid items-center gap-8 pb-12 pt-9 sm:py-16 lg:min-h-[60svh] lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pb-24">
         <RevealGroup>

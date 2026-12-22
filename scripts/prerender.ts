@@ -1,5 +1,5 @@
 import { BRIEF_STEPS } from '../src/data/projectBrief.ts';
-import { applicationsClosed, CAREERS, careerPath } from '../src/data/careers.ts';
+import { applicationsClosed, CAREERS, OPEN_CAREERS, ARCHIVED_CAREERS, APPLICATION_EMAIL, careerPath, careerEmail, learningJourney } from '../src/data/careers.ts';
 import { WEBSITE_INFORMATION } from '../src/data/websiteInformation.ts';
 import { AUDIT_METHOD, BUSINESS_REGISTRATION, EXCLUDED_EVIDENCE_PROJECTS, type WebsiteAudit } from '../src/data/credibility.ts';
 import auditData from '../src/data/websiteAudits.json';
@@ -13,6 +13,7 @@ import { appRouteMetadata, notFoundMetadata } from '../src/routes.ts';
 import {
   createBlogPostSchema,
   createContentPageSchema,
+  createJobPostingSchema,
   createOrganizationSchema,
   createServiceAreaSchema,
   locationPages,
@@ -236,12 +237,29 @@ staticPageContent['/start-project'] = {
   sections: [...BRIEF_STEPS.map(step => ({ heading: step.title, paragraphs: [step.description], bullets: step.fields.map(field => field.label) })), { heading: 'Review and send', paragraphs: ['Download or copy the full brief and attach or paste it into your email. Nothing is submitted automatically. You can optionally save a draft in your browser and delete it later.'] }],
 };
 
-for (const path of ['/careers', ...CAREERS.map(careerPath)]) {
+for (const path of ARCHIVED_CAREERS.map(careerPath)) {
   staticPageContent[path] = {
     eyebrow: 'Careers at BuiltbyGSV',
     heading: 'Applications are closed',
     intro: applicationsClosed,
     sections: [],
+  };
+}
+staticPageContent['/careers'] = {
+  eyebrow: 'BuiltbyGSV / Learning studio', heading: 'Two ways to build with us.',
+  intro: 'Explore two six-month remote unpaid internships in India.',
+  sections: OPEN_CAREERS.map(role => ({ heading: role.title, paragraphs: [role.description, '6 months · Remote, India · Unpaid'], links: [{ label: `Explore ${role.title}`, href: careerPath(role) }] })),
+};
+for (const role of OPEN_CAREERS) {
+  staticPageContent[careerPath(role)] = {
+    eyebrow: '6 months · Remote, India · Unpaid internship', heading: role.title, intro: role.description,
+    schemaNodes: [createJobPostingSchema({ ...role, path: careerPath(role), applicationEmail: APPLICATION_EMAIL, unpaid: true })],
+    sections: [
+      { heading: 'What you could explore', bullets: [...role.contributions] },
+      { heading: 'What to bring', paragraphs: [role.interests] },
+      { heading: 'Learning journey', paragraphs: learningJourney.map(([title, copy]) => `${title}: ${copy}`) },
+      { heading: 'Apply by email', paragraphs: [`This is a six-month remote unpaid learning internship. Apply to ${APPLICATION_EMAIL}. Start date and expectations are discussed during the application process.`], links: [{ label: 'All internships', href: '/careers' }, { label: 'Apply by email', href: careerEmail(role) }] },
+    ],
   };
 }
 staticPageContent['/website-information'] = {
@@ -764,7 +782,7 @@ const SITE_CONTENT_UPDATED = '2026-12-06';
 const sitemapXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-  ...allRenderPages.filter(page => !page.path.startsWith('/careers/')).map((page) => {
+  ...allRenderPages.filter(page => !ARCHIVED_CAREERS.some(role => careerPath(role) === page.path)).map((page) => {
     const rule = CHANGE_FREQUENCY.find((entry) => entry.match(page.path))!;
     // A page-specific date is only used when it is newer than the shared shell.
     const own =
@@ -811,7 +829,7 @@ const llmsTxt = [
   `- [Business registration and dated website audits](${SITE_URL}/trust): Official verification routes, project scope and Lighthouse lab reports. Registration is not a government endorsement; lab scores are not search rankings.`,
   '',
   '## Careers',
-  applicationsClosed,
+  ...OPEN_CAREERS.map(role => `- [${role.title}](${SITE_URL}${careerPath(role)}): 6 months, Remote India, unpaid. Apply to ${APPLICATION_EMAIL}.`),
   '',
   '## Services',
   ...Object.values(SERVICES).map(

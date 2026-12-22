@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { SITE_URL } from '../src/seo.ts';
-import { CAREERS, careerPath } from '../src/data/careers.ts';
+import { OPEN_CAREERS, ARCHIVED_CAREERS, careerPath } from '../src/data/careers.ts';
 
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -37,12 +37,22 @@ for (const url of urls) {
     assert.ok(knownPaths.has(target.pathname) || ['/tour', '/connect', '/devday'].includes(target.pathname), `${path}: broken internal link ${link[1]}`);
   }
 }
-for (const path of ['/careers', ...CAREERS.map(careerPath)]) {
+for (const path of ARCHIVED_CAREERS.map(careerPath)) {
   const html = await readFile(resolve('dist', `.${path}`, 'index.html'), 'utf8');
   assert.match(html, /Applications are closed/);
   assert.doesNotMatch(html, /JobPosting|Apply by email/i);
 }
-assert.ok(!urls.some(url => url.includes('/careers/')));
+for (const role of OPEN_CAREERS) {
+  const path = careerPath(role);
+  assert.ok(knownPaths.has(path));
+  const html = await readFile(resolve('dist', `.${path}`, 'index.html'), 'utf8');
+  assert.match(html, /Unpaid/i);
+  assert.match(html, /hr@builtbygsv.in/);
+  const graph = JSON.parse(html.match(/<script id="structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+  const job = graph["@graph"].find((node: { "@type": string }) => node["@type"] === "JobPosting");
+  assert.ok(job && job.title === role.title && /unpaid/i.test(job.description));
+}
+assert.ok(!ARCHIVED_CAREERS.some(role => knownPaths.has(careerPath(role))));
 const work = await readFile('dist/projects/index.html', 'utf8');
 assert.match(work, /<a href="https:\/\/www\.builtbygsv\.in\/projects\/s4skillup"/, 'Case studies need crawlable links before JavaScript runs');
 const trust = await readFile('dist/trust/index.html', 'utf8');

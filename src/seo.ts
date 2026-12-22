@@ -314,12 +314,12 @@ export const createBlogPostSchema = (post: {
   ];
 };
 
-export interface JobPostingInput { id: string; title: string; description: string; contributions: readonly string[]; interests: string; duration: string; datePosted: string; path: string }
+export interface JobPostingInput { id: string; title: string; description: string; contributions: readonly string[]; interests: string; duration: string; datePosted: string; path: string; applicationEmail?: string; unpaid?: boolean }
 
 /** JobPosting markup for a remote India internship, applied for by email (so directApply is false). */
 export const createJobPostingSchema = (job: JobPostingInput) => {
   const url = `${SITE_URL}${job.path}`;
-  const html = `<p>${job.description}</p><p><strong>Work you could contribute to:</strong></p><ul>${job.contributions.map(item => `<li>${item}</li>`).join('')}</ul><p><strong>What to bring:</strong> ${job.interests}</p><p>This is a ${job.duration} remote internship open to candidates based in India. Start date and compensation are confirmed during application discussions. Apply by email to ${brandEntity.email}.</p>`;
+  const html = `<p>${job.description}</p><p><strong>Work you could contribute to:</strong></p><ul>${job.contributions.map(item => `<li>${item}</li>`).join('')}</ul><p><strong>What to bring:</strong> ${job.interests}</p><p>This is a ${job.duration} remote internship open to candidates based in India. ${job.unpaid ? "This internship is unpaid. Start date and expectations are discussed during the application process." : "Start date and compensation are confirmed during application discussions."} Apply by email to ${job.applicationEmail ?? brandEntity.email}.</p>`;
   return {
     '@type': 'JobPosting',
     '@id': `${url}#job`,
