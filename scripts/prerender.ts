@@ -242,7 +242,7 @@ for (const path of ARCHIVED_CAREERS.map(careerPath)) {
     eyebrow: 'Careers at BuiltbyGSV',
     heading: 'Applications are closed',
     intro: applicationsClosed,
-    sections: [],
+    sections: [{ heading: 'Current internships', links: [{ label: 'All open internships', href: '/careers' }] }],
   };
 }
 staticPageContent['/careers'] = {
@@ -396,10 +396,12 @@ const renderDocument = (page: RenderPage, options: { noindex?: boolean } = {}) =
     .replace(/<!-- SEO_SNAPSHOT_START -->[\s\S]*?<!-- SEO_SNAPSHOT_END -->/, renderSnapshot(page).trim());
 };
 
+// Cloudflare Pages and Vercel branch deployments must not advertise preview jobs.
+const isPreviewBuild = (process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH !== 'main') || process.env.VERCEL_ENV === 'preview';
 const writeRoute = async (page: RenderPage) => {
   const outputDir = page.path === '/' ? distDir : resolve(distDir, page.path.slice(1));
   await mkdir(outputDir, { recursive: true });
-  await writeFile(resolve(outputDir, 'index.html'), renderDocument(page));
+  await writeFile(resolve(outputDir, 'index.html'), renderDocument(page, { noindex: ARCHIVED_CAREERS.some(role => careerPath(role) === page.path) || (isPreviewBuild && page.path.startsWith('/careers')) }));
 };
 
 for (const service of Object.values(SERVICES)) {

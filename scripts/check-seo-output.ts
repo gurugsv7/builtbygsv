@@ -41,6 +41,7 @@ for (const path of ARCHIVED_CAREERS.map(careerPath)) {
   const html = await readFile(resolve('dist', `.${path}`, 'index.html'), 'utf8');
   assert.match(html, /Applications are closed/);
   assert.doesNotMatch(html, /JobPosting|Apply by email/i);
+  assert.match(html, /<meta name="robots" content="noindex, follow"/);
 }
 for (const role of OPEN_CAREERS) {
   const path = careerPath(role);
@@ -51,6 +52,14 @@ for (const role of OPEN_CAREERS) {
   const graph = JSON.parse(html.match(/<script id="structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
   const job = graph["@graph"].find((node: { "@type": string }) => node["@type"] === "JobPosting");
   assert.ok(job && job.title === role.title && /unpaid/i.test(job.description));
+  assert.equal(job.datePosted, role.datePosted);
+  assert.equal(job.employmentType, 'INTERN');
+  assert.equal(job.jobLocationType, 'TELECOMMUTE');
+  assert.equal(job.applicantLocationRequirements.name, 'India');
+  assert.equal(job.directApply, true);
+  assert.ok(!job.validThrough && !job.baseSalary && !job.jobLocation);
+  assert.match(html, /<meta property="og:title" content="[^"]+Unpaid Internship/);
+  assert.match(html, /<meta name="twitter:title" content="[^"]+Unpaid Internship/);
 }
 assert.ok(!ARCHIVED_CAREERS.some(role => knownPaths.has(careerPath(role))));
 const work = await readFile('dist/projects/index.html', 'utf8');

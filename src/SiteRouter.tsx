@@ -17,6 +17,7 @@ const DevDayPage = lazy(() => import('./components/DevDayPage').then((m) => ({ d
 const pageFallback = <div className="min-h-screen bg-[#F8F9FA]" />;
 import { BLOG_INDEX_METADATA, getBlogRoute } from './blogRoutes';
 import { getContentPage } from './contentPages';
+import { APPLICATION_EMAIL, careerPath, getCareerFromPath, isOpenCareer } from './data/careers';
 import { getServiceAreaPage } from './serviceAreas';
 import {
   getAppRouteMetadata,
@@ -27,6 +28,7 @@ import {
 } from './routes';
 import {
   createContentPageSchema,
+  createJobPostingSchema,
   createBlogPostSchema,
   createBreadcrumbSchema,
   createOrganizationSchema,
@@ -111,6 +113,9 @@ export default function SiteRouter() {
             ? '/insights'
             : serviceAreaPage?.path ?? contentPage?.path ?? locationPage?.path ?? normalizePath(pathname));
     const canonicalUrl = `${SITE_URL}${pagePath}`;
+    const career = getCareerFromPath(pagePath);
+    const closedCareer = Boolean(career && !isOpenCareer(career));
+    const isCareersPreview = pagePath.startsWith('/careers') && window.location.hostname !== new URL(SITE_URL).hostname;
 
     document.title = metadata.title;
 
@@ -129,7 +134,7 @@ export default function SiteRouter() {
       'meta[name="robots"]',
       'name',
       'robots',
-      isNotFound || isDevDayPage || isTourPage || isConnectPage
+      isNotFound || isDevDayPage || isTourPage || isConnectPage || closedCareer || isCareersPreview
         ? 'noindex, follow'
         : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     );
@@ -156,6 +161,7 @@ export default function SiteRouter() {
     if (!schemaElement) return;
 
     const schema = createOrganizationSchema();
+    if (career && isOpenCareer(career) && !isCareersPreview) schema['@graph'].push(createJobPostingSchema({ ...career, path: careerPath(career), applicationEmail: APPLICATION_EMAIL, unpaid: true }) as never);
     if (!isNotFound) {
       schema['@graph'].push({
         '@type': isBlogIndex ? 'CollectionPage' : normalizedPath === '/contact' ? 'ContactPage' : 'WebPage',
